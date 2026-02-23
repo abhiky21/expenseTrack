@@ -5,7 +5,7 @@ export default function NotFound() {
   const navigate = useNavigate();
 
   return (
-    <div className="w-[100%] h-[100%] bg-linear-to-br from-blue-50 to-indigo-100 px-4">
+    <div className="w-full h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 px-4">
       <Result
         status="404"
         title="404"
