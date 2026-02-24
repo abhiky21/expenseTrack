@@ -1,7 +1,8 @@
-import { Navigate, Outlet } from "react-router-dom";
+import { Navigate } from "react-router-dom";
+import AuthLayout from "../layout/AuthLayout";
 
 export default function AuthWrapper() {
-  const isAuthenticated = false;
+  const isAuthenticated = true;
 
-  return !isAuthenticated ? <Outlet /> : <Navigate to="home" replace />;
+  return !isAuthenticated ? <AuthLayout /> : <Navigate to="home" replace />;
 }
