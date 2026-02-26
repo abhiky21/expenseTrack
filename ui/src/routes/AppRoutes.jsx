@@ -4,7 +4,7 @@ import AuthWrapper from "./AuthWrapper";
 import Login from "../pages/Login";
 import AppWrapper from "./AppWrapper";
 import Home from "../pages/Home";
-import Services from "../pages/Services";
+import Features from "../pages/Features";
 
 export default function AppRoutes() {
   return (
@@ -19,7 +19,7 @@ export default function AppRoutes() {
         {/* App Routes */}
         <Route element={<AppWrapper />}>
           <Route path="/home" element={<Home />} />
-          <Route path="/serv" element={<Services />} />
+          <Route path="/serv" element={<Features />} />
         </Route>
 
         {/* Catch All */}

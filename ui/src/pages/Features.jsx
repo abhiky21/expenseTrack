@@ -1,16 +1,28 @@
 /* eslint-disable no-unused-vars */
 import { Button, Card, Input, Spin, Switch } from "antd";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { getFeatures } from "../services/services";
 
 export default function Services() {
   const [loading, setLoading] = useState(false);
-  const records = [
-    { id: 1, name: "A", status: 1 },
-    { id: 2, name: "B", status: 1 },
-    { id: 3, name: "C", status: 0 },
-    { id: 4, name: "D", status: 1 },
-    { id: 5, name: "E", status: 0 },
-  ];
+  const [records, setRecords] = useState([]);
+
+  const getList = async () => {
+    setLoading(true);
+    const res = await getFeatures();
+    setRecords(
+      res.map((v) => ({
+        ...v,
+        key: v.id,
+      }))
+    );
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    getList();
+  }, []);
 
   return (
     <Spin spinning={loading}>
@@ -19,7 +31,7 @@ export default function Services() {
           <div className="zeb-list flex flex-col w-[90%] mx-auto">
             {records.map((r) => (
               <div
-                key={r.id}
+                key={r.key}
                 className="flex flex-row justify-between p-4 rounded"
               >
                 <p>{r.name}</p>
