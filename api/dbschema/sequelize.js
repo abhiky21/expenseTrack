@@ -1,6 +1,9 @@
 import dotenv from "dotenv";
 import mysql from "mysql2/promise";
 import { Sequelize } from "sequelize";
+import { readdirSync } from "fs";
+import path from "path";
+import { pathToFileURL } from "url";
 
 dotenv.config();
 const dbConfig = {
@@ -23,6 +26,16 @@ const sequelize = new Sequelize(dbConfig.DB, dbConfig.USER, dbConfig.PASSWORD, {
   pool: dbConfig.pool,
 });
 
+async function loadModels() {
+  const modelsDir = path.resolve(process.cwd(), "dbschema/models");
+  for (const file of readdirSync(modelsDir)) {
+    if (file.endsWith(".model.js")) {
+      const filePath = path.join(modelsDir, file);
+      await import(pathToFileURL(filePath).href);
+    }
+  }
+}
+
 async function startSequelize() {
   console.log("Running DB schema setup...");
   async function ensureDatabase() {
@@ -39,6 +52,7 @@ async function startSequelize() {
   try {
     await ensureDatabase();
     await sequelize.authenticate();
+    await loadModels();
     await sequelize.sync({ alter: true });
   } catch (err) {
     console.error("Unable to sync the database:", err);
@@ -60,6 +74,6 @@ async function closeDbConnection(signal) {
 process.on("SIGINT", () => closeDbConnection("SIGINT"));
 process.on("SIGTERM", () => closeDbConnection("SIGTERM"));
 
-await startSequelize();
+startSequelize();
 
 export default sequelize;

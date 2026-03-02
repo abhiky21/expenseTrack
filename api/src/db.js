@@ -17,4 +17,26 @@ const knexConfig = {
 };
 
 const db = knex(knexConfig);
-console.log(knexConfig);
+
+export default db;
+
+export function pickValues( obj, keys ) {
+  const obj2 = {};
+
+  Object.keys(obj).forEach((v) => {
+    if(keys.includes(v)) obj2[v] = obj[v];
+  })
+  return obj2;
+}
+
+const ob = {
+  id: 1,
+  name: "Abhi",
+  age: 22,
+  city: "Noida",
+};
+
+const ar = ["name", "age"];
+
+console.log(pickValues(ob, ar));
+
