@@ -14,9 +14,10 @@ const Service = sequelize.define(
       type: DataTypes.STRING,
       allowNull: false,
     },
-    isVisible: {
+    isCompleted: {
       type: DataTypes.BOOLEAN,
       allowNull: false,
+      defaultValue: false,
     },
   },
   {

@@ -10,11 +10,12 @@ export default function Services() {
   const getList = async () => {
     setLoading(true);
     const res = await getFeatures();
+    console.log(res);
     setRecords(
       res.map((v) => ({
         ...v,
         key: v.id,
-      }))
+      })),
     );
     setLoading(false);
   };

@@ -5,8 +5,9 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "dev": "node dbschema/sequelize.js && nodemon --watch src src/index.js",
-    "seq": "node dbschema/sequelize.js"
+    "start": "node dbschema/sequelize.js && nodemon --watch src ./index.js",
+    "seq": "node dbschema/sequelize.js",
+    "dev": "nodemon ./index.js"
   },
   "keywords": [],
   "author": "",
