@@ -5,7 +5,7 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "start": "node dbschema/sequelize.js && nodemon --watch src ./index.js",
+    "start": "node dbschema/sequelize.js && nodemon ./index.js",
     "seq": "node dbschema/sequelize.js",
     "dev": "nodemon ./index.js"
   },

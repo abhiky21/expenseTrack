@@ -1,7 +1,7 @@
 /* eslint-disable no-unused-vars */
 import { Button, Card, Input, Spin, Switch } from "antd";
 import { useEffect, useState } from "react";
-import { getFeatures } from "../services/services";
+import { getFeatures, saveFeature } from "../services/services";
 
 export default function Services() {
   const [loading, setLoading] = useState(false);
@@ -10,7 +10,6 @@ export default function Services() {
   const getList = async () => {
     setLoading(true);
     const res = await getFeatures();
-    console.log(res);
     setRecords(
       res.map((v) => ({
         ...v,
@@ -21,10 +20,17 @@ export default function Services() {
   };
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     getList();
   }, []);
 
+  const saveService = async (id, status) => {
+    setLoading(true);
+    console.log(id + " " + status);
+    const msg = await saveFeature(id, status);
+    getList();
+    console.log("msg", msg);
+    setLoading(false);
+  };
   return (
     <Spin spinning={loading}>
       <div className="p-10">
@@ -36,7 +42,10 @@ export default function Services() {
                 className="flex flex-row justify-between p-4 rounded"
               >
                 <p>{r.name}</p>
-                <Switch checked={r.status} />
+                <Switch
+                  onChange={(value) => saveService(r.id, value)}
+                  checked={r.isCompleted}
+                />
               </div>
             ))}
             <br />
