@@ -51,19 +51,34 @@ async function addCategoryList() {
 
   for (const cate of category) {
     await db("category").insert(cate);
-    // if (!exists) {
-    //   await db("service").insert(cate);
-    // }
   }
 }
+async function addDay() {
+  const dayData = {
+    date: "2026-03-06",
+    total: 500.0,
+  };
+  await db("day").insert(dayData);
+}
 
-// async function addDay() {
+async function addTranscation() {
+  const transcationData = {
+    day_id: 1,
+    category_id: 1,
+    title: "milk",
+    amount: 32.5,
+    payment_method: "UPI",
+  };
 
-// }
+  await db("transcation").insert(transcationData);
+}
+
 export default async function addInitialData() {
   try {
     await addServicList();
     await addCategoryList();
+    await addDay();
+    await addTranscation();
   } catch (err) {
     console.log("DB Connection Error:", err);
   }
