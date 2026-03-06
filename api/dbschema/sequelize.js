@@ -4,7 +4,7 @@ import { Sequelize } from "sequelize";
 import { readdirSync } from "fs";
 import path from "path";
 import { pathToFileURL } from "url";
-import addServicList from "./initial.data.js";
+import addInitialData from "./initial.data.js";
 
 dotenv.config();
 const dbConfig = {
@@ -55,7 +55,7 @@ async function startSequelize() {
     await sequelize.authenticate();
     await loadModels();
     await sequelize.sync({ alter: true });
-    await addServicList();
+    await addInitialData();
     await sequelize.close();
   } catch (err) {
     console.error("Unable to sync the database:", err);

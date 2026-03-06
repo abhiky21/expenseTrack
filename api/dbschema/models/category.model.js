@@ -20,7 +20,7 @@ const Category = sequelize.define(
     },
   },
   {
-    tableName: "Category",
+    tableName: "category",
     timestamps: false,
   },
 );

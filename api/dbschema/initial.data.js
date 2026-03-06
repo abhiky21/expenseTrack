@@ -29,4 +29,42 @@ async function addServicList() {
   }
 }
 
-export default addServicList;
+async function addCategoryList() {
+  const category = [
+    {
+      name: "Grocery",
+      icon: "🛒",
+    },
+    {
+      name: "Transport",
+      icon: "🚗",
+    },
+    {
+      name: "Food",
+      icon: "🍟",
+    },
+    {
+      name: "Metro",
+      icon: "🚝",
+    },
+  ];
+
+  for (const cate of category) {
+    await db("category").insert(cate);
+    // if (!exists) {
+    //   await db("service").insert(cate);
+    // }
+  }
+}
+
+// async function addDay() {
+
+// }
+export default async function addInitialData() {
+  try {
+    await addServicList();
+    await addCategoryList();
+  } catch (err) {
+    console.log("DB Connection Error:", err);
+  }
+}
