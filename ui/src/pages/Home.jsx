@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { Card, Spin } from "antd";
 import ComingSoon from "../components/ComingSoon";
 import { useState } from "react";

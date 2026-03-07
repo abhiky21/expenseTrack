@@ -5,8 +5,7 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "start": "node dbschema/sequelize.js && nodemon ./index.js",
-    "seq": "node dbschema/sequelize.js",
+    "db": "node dbschema/sequelize.js && nodemon ./index.js",
     "dev": "nodemon ./index.js"
   },
   "keywords": [],

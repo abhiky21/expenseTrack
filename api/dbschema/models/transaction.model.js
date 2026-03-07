@@ -1,8 +1,8 @@
 import { DataTypes } from "sequelize";
 import sequelize from "../sequelize.js";
 
-const Transcation = sequelize.define(
-  "Transcation",
+const Transaction = sequelize.define(
+  "Transaction",
   {
     id: {
       type: DataTypes.INTEGER,
@@ -41,9 +41,9 @@ const Transcation = sequelize.define(
     },
   },
   {
-    tableName: "Transcation",
+    tableName: "transaction",
     timestamps: false,
-  },
+  }
 );
 
-export default Transcation;
+export default Transaction;
