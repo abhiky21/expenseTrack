@@ -20,7 +20,7 @@ const Day = sequelize.define(
     },
   },
   {
-    tableName: "Day",
+    tableName: "day",
     timestamps: false,
   },
 );
