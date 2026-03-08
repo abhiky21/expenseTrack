@@ -70,7 +70,11 @@ async function addTransaction() {
     payment_method: "UPI",
   };
 
-  await db("transcation").insert(transcationData);
+<<<<<<<<< Temporary merge branch 1
+  await db("transaction").insert(transactionData);
+=========
+  await db("transaction").insert(transcationData);
+>>>>>>>>> Temporary merge branch 2
 }
 
 export default async function addInitialData() {

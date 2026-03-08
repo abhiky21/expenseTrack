@@ -43,7 +43,7 @@ const Transaction = sequelize.define(
   {
     tableName: "transaction",
     timestamps: false,
-  }
+  },
 );
 
 export default Transaction;
