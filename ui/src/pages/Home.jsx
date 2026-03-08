@@ -12,7 +12,8 @@ const layoutStyle = {
 const siderStyle = {
   padding: "20px 12px",
   color: "#fff",
-  background: "linear-gradient(to bottom right, #052e16, #065f46, #047857)",
+  // background: "linear-gradient(to bottom right, #0f172a, #1e293b, #334155)",
+  background: "linear-gradient(to bottom right, #020617, #0f172a, #1e293b)",
 };
 
 const contentStyle = {
