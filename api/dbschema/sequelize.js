@@ -39,12 +39,14 @@ async function loadModels() {
 
 async function startSequelize() {
   console.log("Running DB schema setup...");
+
   async function ensureDatabase() {
     const con = await mysql.createConnection({
       host: process.env.DB_HOST,
       user: process.env.DB_USER,
       password: process.env.DB_PASS,
     });
+
     const qry = `CREATE DATABASE IF NOT EXISTS ?? CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;`;
     await con.query(qry, [process.env.DB_NAME]);
     await con.end();
@@ -56,7 +58,11 @@ async function startSequelize() {
     await loadModels();
     await sequelize.sync({ alter: true });
     await addInitialData();
+
     await sequelize.close();
+
+    console.log("DB setup finished.");
+    process.exit(0);
   } catch (err) {
     console.error("Unable to sync the database:", err);
     process.exit(1);

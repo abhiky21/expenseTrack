@@ -23,7 +23,7 @@ const Service = sequelize.define(
   {
     tableName: "service",
     timestamps: false,
-  },
+  }
 );
 
 export default Service;

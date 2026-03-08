@@ -41,7 +41,7 @@ const Transaction = sequelize.define(
     },
   },
   {
-    tableName: "transcation",
+    tableName: "transaction",
     timestamps: false,
   },
 );

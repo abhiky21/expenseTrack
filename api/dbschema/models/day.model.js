@@ -22,7 +22,7 @@ const Day = sequelize.define(
   {
     tableName: "day",
     timestamps: false,
-  },
+  }
 );
 
 export default Day;
