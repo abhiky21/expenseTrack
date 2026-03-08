@@ -9,7 +9,7 @@ import {
 const items = [
   {
     label: "Overview",
-    key: "/overview",
+    key: "/home",
     icon: <AppstoreOutlined />,
   },
   {
@@ -38,6 +38,7 @@ export default function Nav() {
             itemBg: "transparent",
             itemSelectedBg: "#ffffff1a",
             itemHoverBg: "#ffffff0d",
+            itemActiveBg: "#ffffff0d",
 
             itemColor: "#ffffff",
             itemHoverColor: "#ffffff",
