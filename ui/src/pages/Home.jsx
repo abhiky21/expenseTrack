@@ -22,7 +22,7 @@ const contentStyle = {
 export default function Home() {
   return (
     <Layout style={layoutStyle}>
-      <Sider width="10%" style={siderStyle}>
+      <Sider width={240} style={siderStyle}>
         <div className="w-4/5 mx-auto">
           <img src="logo-text.png" alt="" />
         </div>
