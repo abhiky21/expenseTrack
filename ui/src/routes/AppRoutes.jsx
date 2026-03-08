@@ -13,11 +13,11 @@ export default function AppRoutes() {
         {/* Auth Routes */}
         <Route element={<AuthWrapper />}>
           <Route index element={<Login />} />
-          <Route path="/login" element={<Login />} />
         </Route>
 
         {/* App Routes */}
         <Route element={<AppWrapper />}>
+          <Route path="/login" element={<Login />} />
           <Route path="/home" element={<Home />} />
           <Route path="/serv" element={<Features />} />
         </Route>

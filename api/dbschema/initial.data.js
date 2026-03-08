@@ -61,8 +61,8 @@ async function addDay() {
   await db("day").insert(dayData);
 }
 
-async function addTranscation() {
-  const transcationData = {
+async function addTransaction() {
+  const transactionData = {
     day_id: 1,
     category_id: 1,
     title: "milk",
@@ -70,7 +70,7 @@ async function addTranscation() {
     payment_method: "UPI",
   };
 
-  await db("transaction").insert(transcationData);
+  await db("transcation").insert(transcationData);
 }
 
 export default async function addInitialData() {
@@ -78,7 +78,7 @@ export default async function addInitialData() {
     await addServicList();
     await addCategoryList();
     await addDay();
-    await addTranscation();
+    await addTransaction();
   } catch (err) {
     console.log("DB Connection Error:", err);
   }
