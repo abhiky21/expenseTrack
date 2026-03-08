@@ -70,7 +70,7 @@ async function addTransaction() {
     payment_method: "UPI",
   };
 
-  await db("transaction").insert(transcationData);
+  await db("transaction").insert(transactionData);
 }
 
 export default async function addInitialData() {
