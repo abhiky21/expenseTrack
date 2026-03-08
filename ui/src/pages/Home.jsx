@@ -29,7 +29,7 @@ export default function Home() {
         </div>
         <div className="flex flex-col justify-between h-full py-16">
           <Nav />
-          <Button className="text-gray-200! text-2xl w-30!" type="text">
+          <Button className="text-gray-200! " type="text">
             <LogoutIcon /> Log out
           </Button>
         </div>

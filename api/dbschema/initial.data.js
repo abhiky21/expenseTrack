@@ -1,4 +1,5 @@
 import db from "../src/db.js";
+import { encryptPassword } from "../src/utils/utils.js";
 
 async function addServicList() {
   const features = [
@@ -73,12 +74,22 @@ async function addTransaction() {
   await db("transaction").insert(transactionData);
 }
 
+async function addUserData() {
+  const user = {
+    name: "user",
+    email: "user@user.com",
+    password: encryptPassword("123456"),
+  };
+  await db("user").insert(user);
+}
+
 export default async function addInitialData() {
   try {
     await addServicList();
     await addCategoryList();
     await addDay();
     await addTransaction();
+    await addUserData();
   } catch (err) {
     console.log("DB Connection Error:", err);
   }
