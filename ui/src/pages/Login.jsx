@@ -12,11 +12,9 @@ export default function Login() {
 
   const handleSubmit = async (value) => {
     try {
-      console.log(value);
       setLoading(true);
       const { success, result } = await userLogin(value.email, value.password);
       if (success) {
-        console.log("token ", result.token);
         navigate("/home");
         setLoading(false);
         setToken(result.token);

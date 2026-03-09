@@ -11,11 +11,9 @@ export const saveFeature = async (id, status) => {
 };
 
 export const userLogin = async (email, password) => {
-  console.log(email, password);
   const { data } = await axios.post("/auth/login", {
     email,
     password,
   });
-  console.log("result", data);
   return { result: data, success: true };
 };
