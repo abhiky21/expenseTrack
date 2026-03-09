@@ -1,6 +1,8 @@
 import { Button, Layout } from "antd";
 import Nav from "../components/Nav";
 import LogoutIcon from "../components/icons/Logout";
+import { useAuthStore } from "../store/auth.store";
+import { useNavigate } from "react-router-dom";
 
 const { Sider, Content } = Layout;
 
@@ -20,6 +22,14 @@ const contentStyle = {
 };
 
 export default function Home() {
+  const navigate = useNavigate();
+  const { removeToken } = useAuthStore((state) => state);
+
+  const handleLogout = () => {
+    console.log("Logging out");
+    removeToken();
+    navigate("/login");
+  };
   return (
     <Layout style={layoutStyle}>
       <Sider width={240} style={siderStyle}>
@@ -28,7 +38,11 @@ export default function Home() {
         </div>
         <div className="flex flex-col justify-between h-full py-16">
           <Nav />
-          <Button className="text-gray-200! " type="text">
+          <Button
+            className="text-gray-200! "
+            type="text"
+            onClick={handleLogout}
+          >
             <LogoutIcon /> Log out
           </Button>
         </div>
