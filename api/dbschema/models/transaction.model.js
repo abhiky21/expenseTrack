@@ -10,13 +10,17 @@ const Transaction = sequelize.define(
       allowNull: false,
       autoIncrement: true,
     },
-    day_id: {
-      type: DataTypes.INTEGER,
+    title: {
+      type: DataTypes.STRING,
       allowNull: false,
-      references: {
-        model: "day",
-        key: "id",
-      },
+    },
+    amount: {
+      type: DataTypes.FLOAT,
+      allowNull: false,
+    },
+    time: {
+      type: DataTypes.STRING,
+      allowNull: false,
     },
     category_id: {
       type: DataTypes.INTEGER,
@@ -26,24 +30,35 @@ const Transaction = sequelize.define(
         key: "id",
       },
     },
-
-    title: {
-      type: DataTypes.STRING,
+    payment_id: {
+      type: DataTypes.INTEGER.UNSIGNED,
       allowNull: false,
+      references: {
+        model: "source",
+        key: "id",
+      },
     },
-    amount: {
-      type: DataTypes.FLOAT,
+    day_id: {
+      type: DataTypes.INTEGER,
       allowNull: false,
+      references: {
+        model: "day",
+        key: "id",
+      },
     },
-    payment_method: {
-      type: DataTypes.STRING,
-      allowNull: false,
+    user_id: {
+      type: DataTypes.INTEGER.UNSIGNED,
+      allowNull: true,
+      references: {
+        model: "user",
+        key: "id",
+      },
     },
   },
   {
     tableName: "transaction",
-    timestamps: false,
-  },
+    timestamps: true,
+  }
 );
 
 export default Transaction;

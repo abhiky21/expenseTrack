@@ -18,11 +18,19 @@ const Category = sequelize.define(
       type: DataTypes.STRING,
       allowNull: false,
     },
+    user_id: {
+      type: DataTypes.INTEGER.UNSIGNED,
+      allowNull: true,
+      references: {
+        model: "user",
+        key: "id",
+      },
+    },
   },
   {
     tableName: "category",
     timestamps: false,
-  },
+  }
 );
 
 export default Category;

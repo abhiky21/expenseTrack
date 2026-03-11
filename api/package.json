@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "db": "node dbschema/sequelize.js && nodemon ./index.js",
+    "seq": "node dbschema/sequelize.js",
     "dev": "nodemon ./index.js"
   },
   "keywords": [],

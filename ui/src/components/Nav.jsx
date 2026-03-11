@@ -3,8 +3,11 @@ import {
   AppstoreOutlined,
   BankOutlined,
   BarChartOutlined,
+  CustomerServiceOutlined,
   DashOutlined,
+  TransactionOutlined,
 } from "@ant-design/icons";
+import { useNavigate, useLocation } from "react-router-dom";
 
 const items = [
   {
@@ -12,10 +15,15 @@ const items = [
     key: "/home",
     icon: <AppstoreOutlined />,
   },
+  // {
+  //   label: "Statics",
+  //   key: "/statics",
+  //   icon: <BarChartOutlined />,
+  // },
   {
-    label: "Statics",
-    key: "/statics",
-    icon: <BarChartOutlined />,
+    label: "Transactions",
+    key: "/transactions",
+    icon: <TransactionOutlined />,
   },
   {
     label: "Accounts",
@@ -27,9 +35,18 @@ const items = [
     key: "/options",
     icon: <DashOutlined />,
   },
+  {
+    label: "Services",
+    key: "/serv",
+    icon: <CustomerServiceOutlined />,
+  },
 ];
 
 export default function Nav() {
+  const navigate = useNavigate();
+
+  const location = useLocation();
+
   return (
     <ConfigProvider
       theme={{
@@ -47,7 +64,18 @@ export default function Nav() {
         },
       }}
     >
-      <Menu mode="inline" items={items} />
+      <Menu
+        mode="inline"
+        items={items}
+        selectedKeys={[location.pathname]}
+        onClick={(item) => {
+          if (item.key === "/options") {
+            navigate(item.key, { state: { background: location } });
+          } else {
+            navigate(item.key);
+          }
+        }}
+      />
     </ConfigProvider>
   );
 }

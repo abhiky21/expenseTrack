@@ -1,5 +1,5 @@
 /* eslint-disable no-unused-vars */
-import { Button, Form, Input } from "antd";
+import { Button, Form, Input, Spin } from "antd";
 import { useState } from "react";
 import { userLogin } from "../services/services";
 import { useNavigate } from "react-router-dom";
@@ -25,11 +25,11 @@ export default function Login() {
     }
   };
   return (
-    <div className="w-full h-screen flex items-center justify-center px-4  bg-linear-to-br from-green-100 to-green-300">
+    <div className="w-full h-screen flex items-center justify-center px-4 bg-linear-to-br from-green-100 to-green-300">
       <Spin spinning={loading}>
-        <div className="flex flex-col justify-items-start gap-4 bg-gray-100 h-120 w-130 rounded-3xl ">
+        <div className="flex flex-col justify-items-start gap-16 bg-gray-100 h-120 w-130 rounded-3xl ">
           <h1 className="text-center text-4xl font-bold mt-6">Login</h1>
-          <div className="mx-10 relative top-20">
+          <div className="mx-10">
             <Form
               form={form}
               layout="vertical"

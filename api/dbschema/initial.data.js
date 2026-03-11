@@ -30,50 +30,6 @@ async function addServicList() {
   }
 }
 
-async function addCategoryList() {
-  const category = [
-    {
-      name: "Grocery",
-      icon: "🛒",
-    },
-    {
-      name: "Transport",
-      icon: "🚗",
-    },
-    {
-      name: "Food",
-      icon: "🍟",
-    },
-    {
-      name: "Metro",
-      icon: "🚝",
-    },
-  ];
-
-  for (const cate of category) {
-    await db("category").insert(cate);
-  }
-}
-async function addDay() {
-  const dayData = {
-    date: "2026-03-06",
-    total: 500.0,
-  };
-  await db("day").insert(dayData);
-}
-
-async function addTransaction() {
-  const transactionData = {
-    day_id: 1,
-    category_id: 1,
-    title: "milk",
-    amount: 32.5,
-    payment_method: "UPI",
-  };
-
-  await db("transaction").insert(transactionData);
-}
-
 async function addUserData() {
   const user = {
     name: "user",
@@ -86,9 +42,6 @@ async function addUserData() {
 export default async function addInitialData() {
   try {
     await addServicList();
-    await addCategoryList();
-    await addDay();
-    await addTransaction();
     await addUserData();
   } catch (err) {
     console.log("DB Connection Error:", err);

@@ -5,7 +5,7 @@ const User = sequelize.define(
   "User",
   {
     id: {
-      type: DataTypes.INTEGER,
+      type: DataTypes.INTEGER.UNSIGNED,
       primaryKey: true,
       allowNull: false,
       autoIncrement: true,
@@ -30,7 +30,7 @@ const User = sequelize.define(
   {
     tableName: "user",
     timeStamps: false,
-  },
+  }
 );
 
 export default User;
