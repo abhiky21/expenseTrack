@@ -18,10 +18,9 @@ export const userLogin = async (email, password) => {
   return { result: data, success: true };
 };
 
-export const transactionDetails = async (date) => {
+export const transactionDetails = async (date, id) => {
   try {
-    const { data } = await axios.post("/list-tran/date", { date });
-    console.log(data);
+    const { data } = await axios.post("/list-tran/date", { date, id });
     return { result: data.result, success: true };
   } catch (error) {
     console.log(error);

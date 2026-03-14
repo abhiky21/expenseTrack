@@ -7,5 +7,6 @@ export const useAuthStore = create()(
     token: null,
     setToken: (token) => set({ token }),
     removeToken: () => set({ token: null, user: null }),
+    setUser: (user) => set({ user }),
   })),
 );

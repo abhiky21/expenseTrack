@@ -4,7 +4,8 @@ import { currentDY, totalAmount } from "../utils/utils.js";
 const router = Router({ mergeParams: true });
 
 const listTransaction = async (req, res) => {
-  const { date } = req.body;
+  const { date, id } = req.body;
+  console.log("id", id);
   const fields = [
     "t.id",
     "t.title",
@@ -24,7 +25,7 @@ const listTransaction = async (req, res) => {
     .join("user as u", "t.user_id", "u.id")
     .join("day as d", "t.day_id", "d.id")
     .select(fields)
-    .where({ "d.date": date });
+    .where({ "d.date": date, "u.id": id });
 
   const response = {
     id: transaction[0].day_id,

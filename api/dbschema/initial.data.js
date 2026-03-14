@@ -38,6 +38,13 @@ async function addUserData() {
   };
   const [user_id] = await db("user").insert(user);
 
+  const abhi = {
+    name: "Abhishek",
+    email: "abhiky21@gmail.com",
+    password: encryptPassword("121212"),
+  };
+  await db("user").insert(abhi);
+
   // Source table dummy data
   const sourceData = {
     type: "UPI",

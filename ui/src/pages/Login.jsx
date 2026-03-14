@@ -8,7 +8,7 @@ import { useAuthStore } from "../store/auth.store";
 import LoginBgImg from "../assets/login-bg.svg";
 
 export default function Login() {
-  const { setToken } = useAuthStore((state) => state);
+  const { setToken, setUser } = useAuthStore((state) => state);
   const [loading, setLoading] = useState(false);
   const [form] = Form.useForm();
   let navigate = useNavigate();
@@ -17,11 +17,11 @@ export default function Login() {
     try {
       setLoading(true);
       const { success, result } = await userLogin(value.email, value.password);
-      console.log(result);
       if (success) {
         navigate("/home");
-
+        setUser(result.result);
         setToken(result.token);
+        console.log(result);
       }
     } catch (error) {
       console.error(error);

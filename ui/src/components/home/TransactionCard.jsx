@@ -1,26 +1,25 @@
 /* eslint-disable no-unused-vars */
 import { useEffect, useState } from "react";
-import { Button, Card, Form, Input, Spin } from "antd";
-import expensList from "../../utils/ExpensiveList";
+import { Button, Card, Empty, Form, Input, Spin } from "antd";
 import { transactionDetails } from "../../services/services";
+import { useAuthStore } from "../../store/auth.store";
 
 export default function Transaction() {
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState([]);
-
+  const { user } = useAuthStore();
+  console.log(user.id);
   const handleDate = async (value) => {
     try {
-      const { success, result } = await transactionDetails(value.date);
+      const { success, result } = await transactionDetails(value.date, user.id);
       console.log(result);
       if (success) {
         setData(result);
       }
     } catch (error) {
-      console.error(error);
+      console.error("error", error);
     }
   };
-
-  console.log(data.date);
 
   useEffect(() => {
     const today = new Date();
@@ -47,36 +46,42 @@ export default function Transaction() {
               </Button>
             </Form.Item>
           </Form>
-          <Card key={data.id} className="w-3xl!">
-            <div className="flex flex-row justify-between mb-6">
-              <div className=" py-2">
-                <span className="font-bold">{data?.date?.date}</span>{" "}
-                <span className="bg-blue-400 p-1 font-semibold">
-                  {data?.date?.weekDay}
-                </span>{" "}
-                <span className="text-gray-500">{data?.date?.yearMonth}</span>
-              </div>
-              <div className="px-16 py-2 text-red-600 font-bold">
-                ₹ {data.total}
-              </div>
-            </div>
-            {data?.transaction?.map((subItems) => (
-              <div key={subItems.id} className="grid grid-cols-[25%_55%_20%]">
-                <div className="font-semibold text-gray-500">
-                  {subItems.category}
+          {data != null ? (
+            <Card key={data.id} className="w-3xl!">
+              <div className="flex flex-row justify-between mb-6">
+                <div className=" py-2">
+                  <span className="font-bold">{data?.date?.date}</span>{" "}
+                  <span className="bg-blue-400 p-1 font-semibold">
+                    {data?.date?.weekDay}
+                  </span>{" "}
+                  <span className="text-gray-500">{data?.date?.yearMonth}</span>
                 </div>
-
-                <div>
-                  <p className="font-semibold text-[12px]">{subItems.title}</p>
-                  <p className=" text-[11px] text-gray-500">
-                    {subItems.payment}
-                  </p>
+                <div className="px-16 py-2 text-red-600 font-bold">
+                  ₹ {data.total}
                 </div>
-
-                <div className="text-red-600">₹ {subItems.amount}</div>
               </div>
-            ))}
-          </Card>
+              {data?.transaction?.map((subItems) => (
+                <div key={subItems.id} className="grid grid-cols-[25%_55%_20%]">
+                  <div className="font-semibold text-gray-500">
+                    {subItems.category}
+                  </div>
+
+                  <div>
+                    <p className="font-semibold text-[12px]">
+                      {subItems.title}
+                    </p>
+                    <p className=" text-[11px] text-gray-500">
+                      {subItems.payment}
+                    </p>
+                  </div>
+
+                  <div className="text-red-600">₹ {subItems.amount}</div>
+                </div>
+              ))}
+            </Card>
+          ) : (
+            <Empty />
+          )}
         </div>
       </Spin>
     </div>
