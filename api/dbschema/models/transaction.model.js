@@ -22,6 +22,10 @@ const Transaction = sequelize.define(
       type: DataTypes.STRING,
       allowNull: false,
     },
+    details: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
     category_id: {
       type: DataTypes.INTEGER,
       allowNull: false,
@@ -58,7 +62,7 @@ const Transaction = sequelize.define(
   {
     tableName: "transaction",
     timestamps: true,
-  }
+  },
 );
 
 export default Transaction;

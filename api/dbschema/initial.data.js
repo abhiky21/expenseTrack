@@ -36,7 +36,71 @@ async function addUserData() {
     email: "user@user.com",
     password: encryptPassword("123456"),
   };
-  await db("user").insert(user);
+  const [user_id] = await db("user").insert(user);
+
+  // Source table dummy data
+  const sourceData = {
+    type: "UPI",
+    user_id: user_id,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  };
+  const [source_id] = await db("source").insert(sourceData);
+
+  // Category table dummy data
+  const categoryList = {
+    name: "Grocery",
+    icon: "Icon",
+    user_id: user_id,
+  };
+  // for (const category of categoryList) {
+  const [category_id] = await db("category").insert(categoryList);
+
+  // Day table dummy data
+  const dates = [
+    "2026-03-10",
+    "2026-03-11",
+    "2026-03-12",
+    "2026-03-13",
+    "2026-03-14",
+  ];
+  for (const date of dates) {
+    const dayData = {
+      date: date,
+      total: Math.floor(Math.random() * 300),
+      user_id: user_id,
+    };
+    const [day_id] = await db("day").insert(dayData);
+
+    // Transaction table dummy data
+    const transactionDetails = [
+      {
+        title: "Vegetable",
+        amount: 70.32,
+        time: "15:45:45",
+        details: "dummy",
+        category_id: category_id,
+        payment_id: source_id,
+        day_id: day_id,
+        user_id: user_id,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      {
+        title: "Milk",
+        amount: 20,
+        time: "11:00:00",
+        details: "Daily milk",
+        category_id,
+        payment_id: source_id,
+        day_id: day_id,
+        user_id: user_id,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+    ];
+    await db("transaction").insert(transactionDetails);
+  }
 }
 
 export default async function addInitialData() {

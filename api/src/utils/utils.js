@@ -15,3 +15,17 @@ export function createJwtToken(data, expiresIn = "24h") {
 export function currentDT() {
   return dayjs().format("YYYY-MM-DD HH:mm:ss");
 }
+
+export function totalAmount(transaction) {
+  const total = transaction.reduce((sum, t) => sum + t.amount, 0);
+  return total;
+}
+
+export function currentDY(date) {
+  const dateDW = {
+    yearMonth: dayjs(date).format("MM") + "." + dayjs(date).format("YYYY"),
+    weekDay: dayjs(date).format("dddd").slice(0, 3),
+    date: dayjs(date).format("DD"),
+  };
+  return dateDW;
+}

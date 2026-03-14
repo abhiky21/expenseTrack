@@ -1,49 +1,86 @@
 /* eslint-disable no-unused-vars */
-import { useState } from "react";
-import { Card, Spin } from "antd";
+import { useEffect, useState } from "react";
+import { Button, Card, Form, Input, Spin } from "antd";
 import expensList from "../../utils/ExpensiveList";
+import { transactionDetails } from "../../services/services";
 
 export default function Transaction() {
   const [loading, setLoading] = useState(false);
+  const [data, setData] = useState([]);
+
+  const handleDate = async (value) => {
+    try {
+      const { success, result } = await transactionDetails(value.date);
+      console.log(result);
+      if (success) {
+        setData(result);
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  console.log(data.date);
+
+  useEffect(() => {
+    const today = new Date();
+    const date =
+      today.getFullYear() +
+      "-" +
+      String(today.getMonth() + 1).padStart(2, "0") +
+      "-" +
+      String(today.getDate()).padStart(2, "0");
+    handleDate({ date });
+  }, []);
 
   return (
-    <Spin spinning={loading}>
-      <div className="flex flex-col gap-4">
-        {expensList.map((item) => (
-          <Card key={item.id} className="w-3xl!">
+    <div>
+      <Spin spinning={loading}>
+        <div className="flex flex-col gap-4 ml-10">
+          <Form className="w-md! mt-10! flex gap-4!" onFinish={handleDate}>
+            <Form.Item name="date">
+              <Input type="date" />
+            </Form.Item>
+            <Form.Item>
+              <Button type="primary" htmlType="submit">
+                Find
+              </Button>
+            </Form.Item>
+          </Form>
+          {/* {data?.map((item) => ( */}
+          <Card key={data.id} className="w-3xl!">
             <div className="flex flex-row justify-between mb-6">
               <div className=" py-2">
-                <span className="font-bold">{item.date}</span>{" "}
+                <span className="font-bold">{data?.date?.date}</span>{" "}
                 <span className="bg-blue-400 p-1 font-semibold">
-                  {item.day}
+                  {data?.date?.weekDay}
                 </span>{" "}
-                <span className="text-gray-500">{item.my}</span>
+                <span className="text-gray-500">{data?.date?.yearMonth}</span>
               </div>
               <div className="px-16 py-2 text-red-600 font-bold">
-                ₹ {item.total_price}
+                ₹ {data.total}
               </div>
             </div>
-            {item.items.map((subItems) => (
-              <div key={subItems.key} className="grid grid-cols-[25%_55%_20%]">
+            {data?.transaction?.map((subItems) => (
+              <div key={subItems.id} className="grid grid-cols-[25%_55%_20%]">
                 <div className="font-semibold text-gray-500">
-                  {subItems.name}
+                  {subItems.category}
                 </div>
 
                 <div>
-                  <p className="font-semibold text-[12px]">
-                    {subItems.item_name}
-                  </p>
+                  <p className="font-semibold text-[12px]">{subItems.title}</p>
                   <p className=" text-[11px] text-gray-500">
                     {subItems.payment}
                   </p>
                 </div>
 
-                <div className="text-red-600">₹ {subItems.price}</div>
+                <div className="text-red-600">₹ {subItems.amount}</div>
               </div>
             ))}
           </Card>
-        ))}
-      </div>
-    </Spin>
+          {/* ))} */}
+        </div>
+      </Spin>
+    </div>
   );
 }

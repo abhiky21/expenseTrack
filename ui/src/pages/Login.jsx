@@ -130,54 +130,54 @@ export default function Login() {
     </div>
   );
 
-  return (
-    <div className="w-full h-screen flex items-center justify-center px-4 bg-linear-to-br from-green-100 to-green-300">
-      <Spin spinning={loading}>
-        <div className="flex flex-col justify-items-start gap-16 bg-gray-100 h-120 w-130 rounded-3xl ">
-          <h1 className="text-center text-4xl font-bold mt-6">Login</h1>
-          <div className="mx-10">
-            <Form
-              form={form}
-              layout="vertical"
-              style={{ maxWidth: 1000 }}
-              initialValues={{ remember: true }}
-              autoComplete="off"
-              // onFinish={handleSubmit}
-            >
-              <div className="mb-6">
-                <Form.Item
-                  className="font-semibold! text-gray-500!"
-                  label="Email/User id"
-                  name="email"
-                  rules={[
-                    { required: true, message: "Please input your email!" },
-                  ]}
-                  initialValue={"user@user.com"}
-                >
-                  <Input />
-                </Form.Item>
-              </div>
-              <Form.Item
-                className="font-semibold! text-gray-500!"
-                label="Password"
-                name="password"
-                rules={[
-                  { required: true, message: "Please input your password!" },
-                ]}
-                initialValue={"123456"}
-              >
-                <Input.Password />
-              </Form.Item>
+  // return (
+  //   <div className="w-full h-screen flex items-center justify-center px-4 bg-linear-to-br from-green-100 to-green-300">
+  //     <Spin spinning={loading}>
+  //       <div className="flex flex-col justify-items-start gap-16 bg-gray-100 h-120 w-130 rounded-3xl ">
+  //         <h1 className="text-center text-4xl font-bold mt-6">Login</h1>
+  //         <div className="mx-10">
+  //           <Form
+  //             form={form}
+  //             layout="vertical"
+  //             style={{ maxWidth: 1000 }}
+  //             initialValues={{ remember: true }}
+  //             autoComplete="off"
+  //             // onFinish={handleSubmit}
+  //           >
+  //             <div className="mb-6">
+  //               <Form.Item
+  //                 className="font-semibold! text-gray-500!"
+  //                 label="Email/User id"
+  //                 name="email"
+  //                 rules={[
+  //                   { required: true, message: "Please input your email!" },
+  //                 ]}
+  //                 initialValue={"user@user.com"}
+  //               >
+  //                 <Input />
+  //               </Form.Item>
+  //             </div>
+  //             <Form.Item
+  //               className="font-semibold! text-gray-500!"
+  //               label="Password"
+  //               name="password"
+  //               rules={[
+  //                 { required: true, message: "Please input your password!" },
+  //               ]}
+  //               initialValue={"123456"}
+  //             >
+  //               <Input.Password />
+  //             </Form.Item>
 
-              <Form.Item>
-                <Button type="primary" htmlType="submit">
-                  Submit
-                </Button>
-              </Form.Item>
-            </Form>
-          </div>
-        </div>
-      </Spin>
-    </div>
-  );
+  //             <Form.Item>
+  //               <Button type="primary" htmlType="submit">
+  //                 Submit
+  //               </Button>
+  //             </Form.Item>
+  //           </Form>
+  //         </div>
+  //       </div>
+  //     </Spin>
+  //   </div>
+  // );
 }

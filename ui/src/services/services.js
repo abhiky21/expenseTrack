@@ -17,3 +17,14 @@ export const userLogin = async (email, password) => {
   });
   return { result: data, success: true };
 };
+
+export const transactionDetails = async (date) => {
+  try {
+    const { data } = await axios.post("/list-tran/date", { date });
+    console.log(data);
+    return { result: data.result, success: true };
+  } catch (error) {
+    console.log(error);
+    return { result: null, success: false };
+  }
+};
