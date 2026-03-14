@@ -15,6 +15,7 @@ export default function Login() {
     try {
       setLoading(true);
       const { success, result } = await userLogin(value.email, value.password);
+      console.log(result);
       if (success) {
         navigate("/home");
         setLoading(false);

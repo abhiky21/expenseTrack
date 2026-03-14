@@ -29,8 +29,8 @@ const User = sequelize.define(
   },
   {
     tableName: "user",
-    timeStamps: false,
-  }
+    timestamps: false,
+  },
 );
 
 export default User;
