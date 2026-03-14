@@ -47,7 +47,6 @@ export default function Transaction() {
               </Button>
             </Form.Item>
           </Form>
-          {/* {data?.map((item) => ( */}
           <Card key={data.id} className="w-3xl!">
             <div className="flex flex-row justify-between mb-6">
               <div className=" py-2">
@@ -78,7 +77,6 @@ export default function Transaction() {
               </div>
             ))}
           </Card>
-          {/* ))} */}
         </div>
       </Spin>
     </div>
