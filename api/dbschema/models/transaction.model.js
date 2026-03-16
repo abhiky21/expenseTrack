@@ -26,11 +26,11 @@ const Transaction = sequelize.define(
       type: DataTypes.STRING,
       allowNull: false,
     },
-    category_id: {
+    expenseCategory_id: {
       type: DataTypes.INTEGER,
       allowNull: false,
       references: {
-        model: "category",
+        model: "expenseCategory",
         key: "id",
       },
     },

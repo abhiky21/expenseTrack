@@ -54,14 +54,14 @@ async function addUserData() {
   };
   const [source_id] = await db("source").insert(sourceData);
 
-  // Category table dummy data
+  // ExpenseCategory table dummy data
   const categoryList = {
     name: "Grocery",
     icon: "Icon",
     user_id: user_id,
   };
   // for (const category of categoryList) {
-  const [category_id] = await db("category").insert(categoryList);
+  const [expenseCategory_id] = await db("expenseCategory").insert(categoryList);
 
   // Day table dummy data
   const dates = [
@@ -86,7 +86,7 @@ async function addUserData() {
         amount: 70.32,
         time: "15:45:45",
         details: "dummy",
-        category_id: category_id,
+        expenseCategory_id: expenseCategory_id,
         payment_id: source_id,
         day_id: day_id,
         user_id: user_id,
@@ -98,7 +98,7 @@ async function addUserData() {
         amount: 20,
         time: "11:00:00",
         details: "Daily milk",
-        category_id,
+        expenseCategory_id,
         payment_id: source_id,
         day_id: day_id,
         user_id: user_id,

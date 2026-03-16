@@ -20,7 +20,7 @@ export const userLogin = async (email, password) => {
 
 export const transactionDetails = async (date, id) => {
   try {
-    const { data } = await axios.post("/list-tran/date", { date, id });
+    const { data } = await axios.post("/expense/list", { date, id });
     return { result: data.result, success: true };
   } catch (error) {
     console.log(error);

@@ -9,6 +9,6 @@ router.use("/services", serviceRoute);
 
 router.use("/auth", loginRoute);
 
-router.use("/list-tran", expenseRoute);
+router.use("/expense", expenseRoute);
 
 export default router;

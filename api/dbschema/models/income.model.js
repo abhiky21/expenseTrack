@@ -1,8 +1,8 @@
 import { DataTypes } from "sequelize";
 import sequelize from "../sequelize.js";
 
-const Category = sequelize.define(
-  "Category",
+const Income = sequelize.define(
+  "Income",
   {
     id: {
       type: DataTypes.INTEGER,
@@ -28,9 +28,9 @@ const Category = sequelize.define(
     },
   },
   {
-    tableName: "category",
+    tableName: "income",
     timestamps: false,
-  }
+  },
 );
 
-export default Category;
+export default Income;

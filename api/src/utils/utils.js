@@ -29,3 +29,7 @@ export function currentDY(date) {
   };
   return dateDW;
 }
+
+export function currentDF(date) {
+  return dayjs(date).format("YYYY-MM-DD");
+}
