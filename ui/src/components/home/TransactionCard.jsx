@@ -8,10 +8,14 @@ export default function Transaction() {
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState([]);
   const { user } = useAuthStore();
-  console.log(user.id);
+  console.log(user?.id);
+
   const handleDate = async (value) => {
     try {
-      const { success, result } = await transactionDetails(value.date, user.id);
+      const { success, result } = await transactionDetails(
+        value.date,
+        user?.id
+      );
       console.log(result);
       if (success) {
         setData(result);

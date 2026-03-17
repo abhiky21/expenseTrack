@@ -18,7 +18,7 @@ const Source = sequelize.define(
       type: DataTypes.INTEGER.UNSIGNED,
       allowNull: true,
       references: {
-        model: "user",
+        model: "users",
         key: "id",
       },
     },

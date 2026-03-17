@@ -26,11 +26,11 @@ const Expense = sequelize.define(
       type: DataTypes.STRING,
       allowNull: false,
     },
-    expCat_id: {
+    category_id: {
       type: DataTypes.INTEGER,
       allowNull: false,
       references: {
-        model: "expCat",
+        model: "expense_cat",
         key: "id",
       },
     },
@@ -54,7 +54,7 @@ const Expense = sequelize.define(
       type: DataTypes.INTEGER.UNSIGNED,
       allowNull: true,
       references: {
-        model: "user",
+        model: "users",
         key: "id",
       },
     },
@@ -62,7 +62,7 @@ const Expense = sequelize.define(
   {
     tableName: "expense",
     timestamps: true,
-  },
+  }
 );
 
 export default Expense;

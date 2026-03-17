@@ -36,14 +36,14 @@ async function addUserData() {
     email: "user@user.com",
     password: encryptPassword("123456"),
   };
-  const [user_id] = await db("user").insert(user);
+  const [user_id] = await db("users").insert(user);
 
   const abhi = {
     name: "Abhishek",
     email: "abhiky21@gmail.com",
     password: encryptPassword("121212"),
   };
-  await db("user").insert(abhi);
+  await db("users").insert(abhi);
 
   // Source table dummy data
   const sourceData = {
@@ -60,7 +60,7 @@ async function addUserData() {
     user_id: user_id,
   };
   // for (const category of expCatList) {
-  const [expCat_id] = await db("expCat").insert(expCatList);
+  const [expCat_id] = await db("expense_cat").insert(expCatList);
 
   // Day table dummy data
   const dates = [
@@ -79,33 +79,33 @@ async function addUserData() {
     const [day_id] = await db("day").insert(dayData);
 
     // expense table dummy data
-    const expenseDetails = [
-      {
-        title: "Vegetable",
-        amount: 70.32,
-        time: "15:45:45",
-        details: "dummy",
-        expCat_id: expCat_id,
-        payment_id: source_id,
-        day_id: day_id,
-        user_id: user_id,
-        createdAt: new Date(),
-        updatedAt: new Date(),
-      },
-      {
-        title: "Milk",
-        amount: 20,
-        time: "11:00:00",
-        details: "Daily milk",
-        expCat_id,
-        payment_id: source_id,
-        day_id: day_id,
-        user_id: user_id,
-        createdAt: new Date(),
-        updatedAt: new Date(),
-      },
-    ];
-    await db("expense").insert(expenseDetails);
+    // const expenseDetails = [
+    //   {
+    //     title: "Vegetable",
+    //     amount: 70.32,
+    //     time: "15:45:45",
+    //     details: "dummy",
+    //     expCat_id: expCat_id,
+    //     payment_id: source_id,
+    //     day_id: day_id,
+    //     user_id: user_id,
+    //     createdAt: new Date(),
+    //     updatedAt: new Date(),
+    //   },
+    //   {
+    //     title: "Milk",
+    //     amount: 20,
+    //     time: "11:00:00",
+    //     details: "Daily milk",
+    //     expCat_id,
+    //     payment_id: source_id,
+    //     day_id: day_id,
+    //     user_id: user_id,
+    //     createdAt: new Date(),
+    //     updatedAt: new Date(),
+    //   },
+    // ];
+    // await db("expense").insert(expenseDetails);
   }
 }
 
