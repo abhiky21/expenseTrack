@@ -13,7 +13,7 @@ const listExpense = async (req, res) => {
       "t.amount",
       "t.time",
       "t.details",
-      "c.name as expCat",
+      "e.name as expense_cat",
       "s.type as payment",
       "u.name as user",
       "d.date as day",
@@ -22,9 +22,9 @@ const listExpense = async (req, res) => {
     ];
 
     const expense = await db("expense as t")
-      .join("expCat as c", "t.expCat_id", "c.id")
+      .join("expense_cat as e", "t.expense_cat_id", "e.id")
       .join("source as s", "t.payment_id", "s.id")
-      .join("user as u", "t.user_id", "u.id")
+      .join("users as u", "t.user_id", "u.id")
       .join("day as d", "t.day_id", "d.id")
       .select(fields)
       .where({ "d.date": currentDF(date), "u.id": id });
@@ -47,7 +47,7 @@ const listExpense = async (req, res) => {
         amount: t.amount,
         time: t.time,
         details: t.details,
-        expCat: t.expCat,
+        expense_cat: t.expense_cat,
         payment: t.payment,
       })),
     };
@@ -77,7 +77,7 @@ const expCatSave = async (req, res) => {
       user_id: id,
     };
 
-    const expCat_id = await db("expCat").insert(expCatList);
+    const expCat_id = await db("expense_cat").insert(expCatList);
 
     return res
       .status(200)
@@ -94,13 +94,13 @@ const expCatDel = async (req, res) => {
 
     console.log("id: ", id);
 
-    const exists = await db("expCat").where({ id: id }).first();
+    const exists = await db("expense_cat").where({ id: id }).first();
 
     if (!exists) {
       return res.json({ message: "User not authenticated" });
     }
 
-    await db("expCat").where({ id: id }).del();
+    await db("expense_cat").where({ id: id }).del();
 
     return res.status(200).json({ message: "Expense deleted" });
   } catch (error) {

@@ -26,7 +26,7 @@ const Income = sequelize.define(
       type: DataTypes.STRING,
       allowNull: false,
     },
-    category_id: {
+    income_cat_id: {
       type: DataTypes.INTEGER,
       allowNull: false,
       references: {
@@ -62,7 +62,7 @@ const Income = sequelize.define(
   {
     tableName: "income",
     timestamps: true,
-  }
+  },
 );
 
 export default Income;

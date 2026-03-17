@@ -14,7 +14,7 @@ export default function Transaction() {
     try {
       const { success, result } = await transactionDetails(
         value.date,
-        user?.id
+        user?.id,
       );
       console.log(result);
       if (success) {
@@ -41,9 +41,9 @@ export default function Transaction() {
       const { success, result } = await expCatSave(value.name, user.id);
       console.log(result);
 
-      if (success) {
-        handleDate();
-      }
+      // if (success) {
+      //   handleDate();
+      // }
     } catch (error) {
       console.error("error", error);
     }
@@ -93,7 +93,7 @@ export default function Transaction() {
               {data?.expense?.map((subItems) => (
                 <div key={subItems.id} className="grid grid-cols-[25%_55%_20%]">
                   <div className="font-semibold text-gray-500">
-                    {subItems.expCat}
+                    {subItems.expense_cat}
                   </div>
 
                   <div>
