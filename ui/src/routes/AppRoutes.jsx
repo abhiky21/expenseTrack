@@ -8,6 +8,7 @@ import Features from "../pages/Features";
 import Transactions from "../pages/Transactions";
 import Accounts from "../pages/Accounts";
 import Options from "../pages/Options";
+import Profile from "../pages/profile";
 
 function ModalRoutes() {
   const location = useLocation();
@@ -29,6 +30,7 @@ function ModalRoutes() {
           <Route path="/accounts" element={<Accounts />} />
           <Route path="/options" element={<Options />} />
           <Route path="/serv" element={<Features />} />
+          <Route path="/profile" element={<Profile />} />
         </Route>
 
         {/* Catch All */}
