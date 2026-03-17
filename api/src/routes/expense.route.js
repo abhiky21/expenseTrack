@@ -60,6 +60,59 @@ const listExpense = async (req, res) => {
   }
 };
 
+const expCatSave = async (req, res) => {
+  try {
+    const { name, id } = req.body;
+
+    console.log("id & name: ", id, name);
+
+    const exists = await db("user").where({ id: id }).first();
+
+    if (!exists) {
+      return res.json({ message: "User not authenticated" });
+    }
+
+    const expCatList = {
+      name: name,
+      user_id: id,
+    };
+
+    const expCat_id = await db("expCat").insert(expCatList);
+
+    return res
+      .status(200)
+      .json({ result: expCat_id, message: "Value Inserted" });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: "Server Error" });
+  }
+};
+
+const expCatDel = async (req, res) => {
+  try {
+    const { id } = req.body;
+
+    console.log("id: ", id);
+
+    const exists = await db("expCat").where({ id: id }).first();
+
+    if (!exists) {
+      return res.json({ message: "User not authenticated" });
+    }
+
+    await db("expCat").where({ id: id }).del();
+
+    return res.status(200).json({ message: "Expense deleted" });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: "Server Error" });
+  }
+};
+
 router.post("/list", listExpense);
+
+router.post("/save", expCatSave);
+
+router.delete("/del", expCatDel);
 
 export default router;

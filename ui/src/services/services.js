@@ -1,3 +1,4 @@
+import { message } from "antd";
 import axios from "./axios";
 
 export const getFeatures = async () => {
@@ -25,5 +26,25 @@ export const transactionDetails = async (date, id) => {
   } catch (error) {
     console.log(error);
     return { result: null, success: false };
+  }
+};
+
+export const expCatSave = async (name, id) => {
+  try {
+    const { data } = await axios.post("/expense/save", { name, id });
+    return { result: data.result, success: true };
+  } catch (error) {
+    console.log(error);
+    return { result: null, success: false };
+  }
+};
+
+export const expCatDel = async (id) => {
+  try {
+    const { message } = await axios.post("/expense/del", { id });
+    return { message, success: true };
+  } catch (error) {
+    console.log(error);
+    return { message: error, success: false };
   }
 };

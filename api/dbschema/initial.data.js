@@ -57,7 +57,6 @@ async function addUserData() {
   // ExpenseCategory table dummy data
   const expCatList = {
     name: "Grocery",
-    icon: "Icon",
     user_id: user_id,
   };
   // for (const category of expCatList) {

@@ -1,7 +1,7 @@
 /* eslint-disable no-unused-vars */
 import { useEffect, useState } from "react";
 import { Button, Card, Empty, Form, Input, Spin } from "antd";
-import { transactionDetails } from "../../services/services";
+import { expCatSave, transactionDetails } from "../../services/services";
 import { useAuthStore } from "../../store/auth.store";
 
 export default function Transaction() {
@@ -32,20 +32,46 @@ export default function Transaction() {
     handleDate({ date });
   }, []);
 
+  const handleExpCat = async (value) => {
+    try {
+      const { success, result } = await expCatSave(value.name, user.id);
+      console.log(result);
+
+      if (success) {
+        handleDate();
+      }
+    } catch (error) {
+      console.error("error", error);
+    }
+  };
+
   return (
     <div>
       <Spin spinning={loading}>
         <div className="flex flex-col gap-4 ml-10">
-          <Form className="w-md! mt-10! flex gap-4!" onFinish={handleDate}>
-            <Form.Item name="date">
-              <Input type="date" />
-            </Form.Item>
-            <Form.Item>
-              <Button type="primary" htmlType="submit">
-                Find
-              </Button>
-            </Form.Item>
-          </Form>
+          <div className="flex flex-row gap-4 ">
+            <Form className="w-md! mt-10! flex gap-4!" onFinish={handleDate}>
+              <Form.Item name="date">
+                <Input type="date" />
+              </Form.Item>
+              <Form.Item>
+                <Button type="primary" htmlType="submit">
+                  Find
+                </Button>
+              </Form.Item>
+            </Form>
+
+            <Form className="w-md! mt-10! flex gap-4!" onFinish={handleExpCat}>
+              <Form.Item name="name">
+                <Input type="text" placeholder="expense name" />
+              </Form.Item>
+              <Form.Item>
+                <Button type="primary" htmlType="submit">
+                  Save
+                </Button>
+              </Form.Item>
+            </Form>
+          </div>
           {data != null ? (
             <Card key={data.id} className="w-3xl!">
               <div className="flex flex-row justify-between mb-6">
