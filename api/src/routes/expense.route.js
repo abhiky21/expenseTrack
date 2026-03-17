@@ -3,7 +3,7 @@ import { Router } from "express";
 import { currentDF, currentDY, totalAmount } from "../utils/utils.js";
 const router = Router({ mergeParams: true });
 
-const listTransaction = async (req, res) => {
+const listExpense = async (req, res) => {
   try {
     const { date, id } = req.body;
 
@@ -13,7 +13,7 @@ const listTransaction = async (req, res) => {
       "t.amount",
       "t.time",
       "t.details",
-      "c.name as expenseCategory",
+      "c.name as expCat",
       "s.type as payment",
       "u.name as user",
       "d.date as day",
@@ -21,33 +21,33 @@ const listTransaction = async (req, res) => {
       "d.id as day_id",
     ];
 
-    const transaction = await db("transaction as t")
-      .join("expenseCategory as c", "t.expenseCategory_id", "c.id")
+    const expense = await db("expense as t")
+      .join("expCat as c", "t.expCat_id", "c.id")
       .join("source as s", "t.payment_id", "s.id")
       .join("user as u", "t.user_id", "u.id")
       .join("day as d", "t.day_id", "d.id")
       .select(fields)
       .where({ "d.date": currentDF(date), "u.id": id });
 
-    console.log("transaction", transaction);
+    console.log("expense", expense);
 
-    if (!transaction.length) {
+    if (!expense.length) {
       return res
         .status(404)
-        .json({ result: null, message: "No transactions found" });
+        .json({ result: null, message: "No expenses found" });
     }
 
     const response = {
-      id: transaction[0].day_id,
-      date: currentDY(transaction[0].day),
-      total: totalAmount(transaction),
-      transaction: transaction.map((t) => ({
+      id: expense[0].day_id,
+      date: currentDY(expense[0].day),
+      total: totalAmount(expense),
+      expense: expense.map((t) => ({
         id: t.id,
         title: t.title,
         amount: t.amount,
         time: t.time,
         details: t.details,
-        expenseCategory: t.expenseCategory,
+        expCat: t.expCat,
         payment: t.payment,
       })),
     };
@@ -60,6 +60,6 @@ const listTransaction = async (req, res) => {
   }
 };
 
-router.post("/list", listTransaction);
+router.post("/list", listExpense);
 
 export default router;

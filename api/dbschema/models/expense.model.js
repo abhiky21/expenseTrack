@@ -1,8 +1,8 @@
 import { DataTypes } from "sequelize";
 import sequelize from "../sequelize.js";
 
-const Transaction = sequelize.define(
-  "Transaction",
+const Expense = sequelize.define(
+  "Expense",
   {
     id: {
       type: DataTypes.INTEGER,
@@ -26,11 +26,11 @@ const Transaction = sequelize.define(
       type: DataTypes.STRING,
       allowNull: false,
     },
-    expenseCategory_id: {
+    expCat_id: {
       type: DataTypes.INTEGER,
       allowNull: false,
       references: {
-        model: "expenseCategory",
+        model: "expCat",
         key: "id",
       },
     },
@@ -60,9 +60,9 @@ const Transaction = sequelize.define(
     },
   },
   {
-    tableName: "transaction",
+    tableName: "expense",
     timestamps: true,
   },
 );
 
-export default Transaction;
+export default Expense;

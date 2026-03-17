@@ -60,10 +60,10 @@ export default function Transaction() {
                   ₹ {data.total}
                 </div>
               </div>
-              {data?.transaction?.map((subItems) => (
+              {data?.expense?.map((subItems) => (
                 <div key={subItems.id} className="grid grid-cols-[25%_55%_20%]">
                   <div className="font-semibold text-gray-500">
-                    {subItems.expenseCategory}
+                    {subItems.expCat}
                   </div>
 
                   <div>
