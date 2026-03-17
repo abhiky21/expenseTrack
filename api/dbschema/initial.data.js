@@ -31,129 +31,129 @@ async function addServicList() {
 }
 
 async function addUserData() {
-  const user = {
-    name: "user",
-    email: "user@user.com",
-    password: encryptPassword("123456"),
-  };
+  return await db.transaction(async (trx) => {
+    const now = new Date();
 
-  const exists = await db("users").where({ name: "user" }).first();
+    // 🔒 STRICT: only one user allowed
+    const userData = {
+      name: "User",
+      email: "user@user.com",
+      password: encryptPassword("123456"),
+    };
 
-  let user_id;
+    // Check if user already exists
+    let user = await trx("users").where({ email: userData.email }).first();
 
-  if (!exists) {
-    const [id] = await db("users").insert(user);
-    user_id = id;
-  } else {
-    user_id = exists.id;
-  }
+    let userId;
 
-  const abhi = {
-    name: "Abhishek",
-    email: "abhiky21@gmail.com",
-    password: encryptPassword("121212"),
-  };
-
-  const exist = await db("users").where({ name: "Abhishek" }).first();
-
-  if (!exist) {
-    await db("users").insert(abhi);
-  }
-
-  // Source table dummy data
-  const sourceData = {
-    type: "UPI",
-    user_id: user_id,
-    createdAt: new Date(),
-    updatedAt: new Date(),
-  };
-  let source_id;
-  const souExi = await db("source").where({ user_id: 1 }).first();
-
-  if (!souExi) {
-    const [id] = await db("source").insert(sourceData);
-    source_id = id;
-  } else {
-    source_id = souExi.id;
-  }
-
-  // ExpenseCategory table dummy data
-  const expCatList = {
-    name: "Grocery",
-    user_id: user_id,
-  };
-  // for (const category of expCatList) {
-  let expense_cat_id;
-  const expExi = await db("expense_cat").where({ name: "Grocery" }).first();
-
-  if (!expExi) {
-    const [id] = await db("expense_cat").insert(expCatList);
-    expense_cat_id = id;
-  } else {
-    expense_cat_id = expExi.id;
-  }
-
-  // Day table dummy data
-  const dates = [
-    "2026-03-10",
-    "2026-03-11",
-    "2026-03-12",
-    "2026-03-13",
-    "2026-03-14",
-  ];
-
-  for (const date of dates) {
-    const dayExists = await db("day").where({ date: date }).first();
-    let day_id;
-
-    if (!dayExists) {
-      const dayData = {
-        date: date,
-        total: Math.floor(Math.random() * 300),
-        user_id: user_id,
-      };
-
-      const [id] = await db("day").insert(dayData);
-
-      day_id = id;
+    if (user) {
+      userId = user.id;
     } else {
-      day_id = dayExists.id;
+      [userId] = await trx("users").insert(userData);
     }
 
-    // expense table dummy data
-    const expenseDetails = [
+    const extraUsers = [
       {
-        title: "Vegetable",
-        amount: 70.32,
-        time: "15:45:45",
-        details: "dummy",
-        expense_cat_id: expense_cat_id,
-        payment_id: source_id,
-        day_id: day_id,
-        user_id: user_id,
-        createdAt: new Date(),
-        updatedAt: new Date(),
+        name: "Sahil",
+        email: "sahil@user.com",
+        password: encryptPassword("123456"),
       },
       {
-        title: "Milk",
-        amount: 20,
-        time: "11:00:00",
-        details: "Daily milk",
-        expense_cat_id,
-        payment_id: source_id,
-        day_id: day_id,
-        user_id: user_id,
-        createdAt: new Date(),
-        updatedAt: new Date(),
+        name: "Rozy",
+        email: "rozy@user.com",
+        password: encryptPassword("123456"),
+      },
+      { name: "Vicky", email: "vicky", password: encryptPassword("123456") },
+      {
+        name: "Abhishek",
+        email: "abhishek@user.com",
+        password: encryptPassword("123456"),
+      },
+      {
+        name: "Nikia",
+        email: "nikita@user.com",
+        password: encryptPassword("123456"),
       },
     ];
 
-    const exist = await db("expense").where({ payment_id: 1 }).first();
+    for (let eu of extraUsers) {
+      const exists = await trx("users").where({ email: eu.email }).first();
 
-    if (!exist) {
-      await db("expense").insert(expenseDetails);
+      if (!exists) {
+        await trx("users").insert(eu);
+      }
     }
-  }
+
+    // 🔁 Clean old data for this user (important for repeat runs)
+    await trx("expense").where({ user_id: userId }).del();
+    await trx("day").where({ user_id: userId }).del();
+    await trx("expense_cat").where({ user_id: userId }).del();
+    await trx("source").where({ user_id: userId }).del();
+
+    // Source
+    const [sourceId] = await trx("source").insert({
+      type: "UPI",
+      user_id: userId,
+      createdAt: now,
+      updatedAt: now,
+    });
+
+    // Category
+    const [categoryId] = await trx("expense_cat").insert({
+      name: "Grocery",
+      icon: "cart",
+      user_id: userId,
+    });
+
+    // Helpers
+    const items = ["Milk", "Vegetable", "Fruits", "Snacks"];
+
+    const randomAmount = () => +(Math.random() * (200 - 20) + 20).toFixed(2);
+
+    const randomItem = () => items[Math.floor(Math.random() * items.length)];
+
+    const randomTime = () => {
+      const h = String(Math.floor(Math.random() * 24)).padStart(2, "0");
+      const m = String(Math.floor(Math.random() * 60)).padStart(2, "0");
+      return `${h}:${m}:00`;
+    };
+
+    const dates = [
+      "2026-03-10",
+      "2026-03-11",
+      "2026-03-12",
+      "2026-03-13",
+      "2026-03-14",
+    ];
+
+    for (const date of dates) {
+      const [dayId] = await trx("day").insert({
+        date,
+        total: 0, // will compute later
+        user_id: userId,
+      });
+
+      const expenses = Array.from({ length: 3 }).map(() => ({
+        title: randomItem(),
+        amount: randomAmount(),
+        time: randomTime(),
+        details: "auto generated",
+        category_id: categoryId,
+        payment_id: sourceId,
+        day_id: dayId,
+        user_id: userId,
+        createdAt: now,
+        updatedAt: now,
+      }));
+
+      await trx("expense").insert(expenses);
+
+      // ✅ Fix your earlier mistake: total should NOT be random
+      const total = expenses.reduce((sum, e) => sum + e.amount, 0);
+
+      await trx("day").where({ id: dayId }).update({ total });
+    }
+  });
 }
 
 export default async function addInitialData() {

@@ -111,8 +111,4 @@ const expCatDel = async (req, res) => {
 
 router.post("/list", listExpense);
 
-router.post("/save", expCatSave);
-
-router.delete("/del", expCatDel);
-
 export default router;
