@@ -1,8 +1,8 @@
 import { DataTypes } from "sequelize";
 import sequelize from "../sequelize.js";
 
-const ExpCat = sequelize.define(
-  "ExpCat",
+const IncCat = sequelize.define(
+  "IncCat",
   {
     id: {
       type: DataTypes.INTEGER,
@@ -22,15 +22,15 @@ const ExpCat = sequelize.define(
       type: DataTypes.INTEGER.UNSIGNED,
       allowNull: true,
       references: {
-        model: "user",
+        model: "users",
         key: "id",
       },
     },
   },
   {
-    tableName: "expCat",
+    tableName: "income_cat",
     timestamps: false,
-  },
+  }
 );
 
-export default ExpCat;
+export default IncCat;

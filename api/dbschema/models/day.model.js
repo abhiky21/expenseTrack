@@ -22,7 +22,7 @@ const Day = sequelize.define(
       type: DataTypes.INTEGER.UNSIGNED,
       allowNull: true,
       references: {
-        model: "user",
+        model: "users",
         key: "id",
       },
     },
@@ -30,7 +30,7 @@ const Day = sequelize.define(
   {
     tableName: "day",
     timestamps: false,
-  },
+  }
 );
 
 export default Day;
