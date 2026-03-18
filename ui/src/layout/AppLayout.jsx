@@ -19,7 +19,7 @@ const siderStyle = {
 };
 
 const contentStyle = {
-  background: "linear-gradient(to bottom, #e2e8f0, #f1f5f9, #f8fafc)",
+  background: "linear-gradient(to bottom, #F2EDED, #E5E1E1, #F2EDED)",
 };
 
 export default function AppLayout() {
