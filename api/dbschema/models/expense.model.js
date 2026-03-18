@@ -26,7 +26,7 @@ const Expense = sequelize.define(
       type: DataTypes.STRING,
       allowNull: false,
     },
-    expense_cat_id: {
+    category_id: {
       type: DataTypes.INTEGER,
       allowNull: false,
       references: {

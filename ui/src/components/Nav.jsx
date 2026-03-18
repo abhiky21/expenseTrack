@@ -5,6 +5,7 @@ import {
   BarChartOutlined,
   CustomerServiceOutlined,
   DashOutlined,
+  ProfileOutlined,
   TransactionOutlined,
 } from "@ant-design/icons";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -39,6 +40,11 @@ const items = [
     label: "Services",
     key: "/serv",
     icon: <CustomerServiceOutlined />,
+  },
+  {
+    label: "Profile",
+    key: "/profile",
+    icon: <ProfileOutlined />,
   },
 ];
 

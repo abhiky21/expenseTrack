@@ -70,7 +70,7 @@ async function addUserData() {
         password: encryptPassword("123456"),
       },
       {
-        name: "Nikia",
+        name: "Nikita",
         email: "nikita@user.com",
         password: encryptPassword("123456"),
       },

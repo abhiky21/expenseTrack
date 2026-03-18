@@ -14,6 +14,10 @@ const ExpCat = sequelize.define(
       type: DataTypes.STRING,
       allowNull: false,
     },
+    icon: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
     user_id: {
       type: DataTypes.INTEGER.UNSIGNED,
       allowNull: true,
@@ -26,7 +30,7 @@ const ExpCat = sequelize.define(
   {
     tableName: "expense_cat",
     timestamps: false,
-  }
+  },
 );
 
 export default ExpCat;
