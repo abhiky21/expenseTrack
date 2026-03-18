@@ -1,11 +1,14 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable no-unused-vars */
-import { App, Button, Card, Input, Spin, Switch } from "antd";
+import { App, Button, Card, Empty, Input, Spin, Switch } from "antd";
 import { useEffect, useState } from "react";
 import { getFeatures, saveFeature } from "../services/services";
 
 export default function Services() {
   const [loading, setLoading] = useState(false);
+  const [fd, setFd] = useState(null);
   const [records, setRecords] = useState([]);
+  const [isActive, setIsActive] = useState(false);
   const { message } = App.useApp();
 
   const getList = async () => {
@@ -16,7 +19,7 @@ export default function Services() {
         res.map((v) => ({
           ...v,
           key: v.id,
-        })),
+        }))
       );
     } catch (error) {
       message.error(error.message);
@@ -29,11 +32,11 @@ export default function Services() {
     getList();
   }, []);
 
-  const saveService = async (id, status) => {
+  const saveService = async (id, name, status) => {
     setRecords((prev) =>
       prev.map((item) =>
-        item.id === id ? { ...item, isCompleted: status } : item,
-      ),
+        item.id === id ? { ...item, isCompleted: status } : item
+      )
     );
     try {
       const msg = await saveFeature(id, status);
@@ -41,33 +44,56 @@ export default function Services() {
     } catch (e) {
       setRecords((prev) =>
         prev.map((item) =>
-          item.id === id ? { ...item, isCompleted: !status } : item,
-        ),
+          item.id === id ? { ...item, isCompleted: !status } : item
+        )
       );
       message.error("Can't update");
     }
   };
+
   return (
     <Spin spinning={loading}>
       <div className="p-10">
-        <Card title="Services">
-          <div className="zeb-list flex flex-col w-[90%] mx-auto">
-            {records.map((r) => (
+        {records ? (
+          <Card title="Services">
+            <div className="zeb-list flex flex-col w-[90%] mx-auto">
+              {records.map((r) => (
+                <div
+                  key={r.id}
+                  className="flex flex-row justify-between p-4 rounded"
+                >
+                  <p>{r.name}</p>
+                  <Switch
+                    onChange={(value) => saveService(r.id, value)}
+                    checked={r.isCompleted}
+                  />
+                </div>
+              ))}
+              <br />
               <div
-                key={r.id}
-                className="flex flex-row justify-between p-4 rounded"
+                className={`border w-fit rounded-xl p-2 hover:border-sky-600 ${isActive ? "border-sky-600" : "border-gray-200"}`}
+                onClick={() => setIsActive(true)}
+                onBlur={() => setIsActive(false)}
               >
-                <p>{r.name}</p>
-                <Switch
-                  onChange={(value) => saveService(r.id, value)}
-                  checked={r.isCompleted}
+                <Input
+                  placeholder="Add new category..."
+                  className="w-100! border-0! focus:ring-0!"
                 />
+
+                <Button
+                  className={
+                    isActive ? "opacity-100" : "opacity-0 pointer-events-none"
+                  }
+                  type="primary"
+                >
+                  Save
+                </Button>
               </div>
-            ))}
-            <br />
-            <Input className="w-100! p-3.5!" placeholder="Add new..." />
-          </div>
-        </Card>
+            </div>
+          </Card>
+        ) : (
+          <Empty />
+        )}
       </div>
     </Spin>
   );
