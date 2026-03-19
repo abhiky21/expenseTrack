@@ -5,8 +5,8 @@ export const getFeatures = async () => {
   return data?.result;
 };
 
-export const saveFeature = async (id, status) => {
-  const { message } = await axios.post("/services/save", { id, status });
+export const saveFeature = async (payload) => {
+  const { message } = await axios.post("/services/save", { ...payload });
   return message;
 };
 

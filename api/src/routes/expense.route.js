@@ -29,8 +29,6 @@ const listExpense = async (req, res) => {
       .select(fields)
       .where({ "d.date": currentDF(date), "u.id": id });
 
-    console.log("expense", expense);
-
     if (!expense.length) {
       return res
         .status(404)
@@ -51,7 +49,6 @@ const listExpense = async (req, res) => {
         payment: t.payment,
       })),
     };
-    console.log(response);
 
     return res.status(200).json({ result: response });
   } catch (error) {
@@ -63,8 +60,6 @@ const listExpense = async (req, res) => {
 const expCatSave = async (req, res) => {
   try {
     const { name, id } = req.body;
-
-    console.log("id & name: ", id, name);
 
     const exists = await db("user").where({ id: id }).first();
 
@@ -91,8 +86,6 @@ const expCatSave = async (req, res) => {
 const expCatDel = async (req, res) => {
   try {
     const { id } = req.body;
-
-    console.log("id: ", id);
 
     const exists = await db("expense_cat").where({ id: id }).first();
 

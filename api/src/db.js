@@ -16,7 +16,20 @@ const knexConfig = {
 
 const db = knex(knexConfig);
 
-export default db;
+export async function saveDb(tbl, data, pkey = "id") {
+  if (!data[pkey]) {
+    const id = db(tbl).insert(data);
+    return id || false;
+  } else {
+    const id = data[pkey];
+    delete data[pkey];
+
+    const success = await db(tbl)
+      .where({ [pkey]: id })
+      .update(data);
+    return success ? id : false;
+  }
+}
 
 export function pickValues(obj, keys) {
   const obj2 = {};
@@ -26,3 +39,23 @@ export function pickValues(obj, keys) {
   });
   return obj2;
 }
+
+export function trim(obj) {
+  if (typeof obj === "string") {
+    return obj.trim();
+  }
+
+  if (typeof obj === "object") {
+    const newObj = { ...obj };
+    for (let i in newObj) {
+      if (typeof newObj[i] === "string") {
+        newObj[i] = newObj[i].trim();
+      }
+    }
+    return newObj;
+  }
+
+  return obj;
+}
+
+export default db;

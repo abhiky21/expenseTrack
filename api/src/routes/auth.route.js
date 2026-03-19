@@ -8,7 +8,6 @@ const userLogin = async (req, res) => {
     const { email, password } = req.body;
     const fields = ["id", "name", "email", "password", "photo"];
     const udtl = await db("users").select(fields).where("email", email).first();
-    console.log("udtl: ", udtl);
     if (!udtl) {
       throw new Error("Invalid username or password.");
     }
