@@ -1,0 +1,41 @@
+// ---------------- CREATE CATEGORY ----------------
+  const handleExpCatSubmit = async ({ name }) => {
+    const trimmed = name?.trim();
+    if (!user?.id || !trimmed) {
+      message.warning("Name required");
+      return;
+    }
+
+    try {
+      setCreating(true);
+
+      const { success } = await expCatSave(trimmed, user.id);
+
+      if (success) {
+        message.success("Category saved");
+
+        if (selectedDate) {
+          fetchTransactions(selectedDate);
+        }
+      } else {
+        message.error("Failed to save category");
+      }
+    } catch (error) {
+      console.error(error);
+      message.error("Something went wrong");
+    } finally {
+      setCreating(false);
+    }
+  };
+
+
+   {/* CATEGORY FORM */}
+        <Form className="flex gap-4 mt-6" onFinish={handleExpCatSubmit}>
+          <Form.Item name="name">
+            <Input placeholder="Expense category..." />
+          </Form.Item>
+
+          <Button type="primary" htmlType="submit" loading={creating}>
+            Save
+          </Button>
+        </Form>

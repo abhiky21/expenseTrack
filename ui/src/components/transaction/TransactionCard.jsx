@@ -1,7 +1,7 @@
 /* eslint-disable no-unused-vars */
-import { useEffect, useState } from "react";
-import { Button, Card, Empty, Form, Input, Spin, message } from "antd";
-import { expCatSave, transactionDetails } from "../../services/services";
+import { useEffect, useRef, useState } from "react";
+import { Button, Card, Empty, Spin, message } from "antd";
+import { transactionDetails } from "../../services/services";
 import { useAuthStore } from "../../store/auth.store";
 
 export default function Transaction() {
@@ -11,142 +11,141 @@ export default function Transaction() {
 
   const { user } = useAuthStore();
 
-  // Utility: get today's date
-  const getToday = () => {
-    const today = new Date();
-    return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(
-      2,
-      "0"
-    )}-${String(today.getDate()).padStart(2, "0")}`;
+  const requestIdRef = useRef(0);
+
+  const cacheRef = useRef({});
+
+  const getToday = () => new Date().toISOString().split("T")[0];
+  const formatDate = (date) => date.toISOString().split("T")[0];
+
+  const addDays = (dateStr, days) => {
+    const d = new Date(dateStr);
+    d.setDate(d.getDate() + days);
+    return formatDate(d);
   };
 
-  // Fetch transactions
+  const isFutureDate = (dateStr) => {
+    return new Date(dateStr) > new Date(getToday());
+  };
+
+  const getWeekDay = (dateStr) => {
+    return new Date(dateStr).toLocaleDateString("en-US", {
+      weekday: "short",
+    });
+  };
+
+  // ---------------- FETCH ----------------
   const fetchTransactions = async (date) => {
     if (!user?.id) return;
 
+    if (cacheRef.current[date]) {
+      setData(cacheRef.current[date]);
+      return;
+    }
+
     setLoading(true);
+
+    const currentRequestId = ++requestIdRef.current;
+
     try {
       const { success, result } = await transactionDetails(date, user.id);
 
+      if (currentRequestId !== requestIdRef.current) return;
+
       if (success) {
         setData(result);
-        setSelectedDate(date);
+        cacheRef.current[date] = result;
       } else {
         setData(null);
-        message.error("Failed to fetch transactions");
+        // message.error("Failed to fetch transactions");
       }
     } catch (error) {
       console.error(error);
+
+      if (currentRequestId !== requestIdRef.current) return;
       message.error("Something went wrong");
     } finally {
-      setLoading(false);
+      if (currentRequestId === requestIdRef.current) {
+        setLoading(false);
+      }
     }
   };
 
-  // Initial load
+  const changeDate = (direction) => {
+    const base = selectedDate || getToday();
+    const newDate = addDays(base, direction);
+
+    if (isFutureDate(newDate)) return;
+
+    setSelectedDate(newDate);
+
+    fetchTransactions(newDate);
+  };
+
+  // ---------------- INIT ----------------
   useEffect(() => {
     if (!user?.id) return;
 
     const today = getToday();
+    setSelectedDate(today);
     fetchTransactions(today);
   }, [user?.id]);
 
-  // Form submit: date
-  const handleDateSubmit = ({ date }) => {
-    if (!date) return;
-    fetchTransactions(date);
-  };
-
-  // Form submit: category
-  const handleExpCatSubmit = async ({ name }) => {
-    if (!user?.id || !name) return;
-
-    setLoading(true);
-    try {
-      const { success } = await expCatSave(name, user.id);
-
-      if (success) {
-        message.success("Category saved");
-
-        // refresh current data
-        if (selectedDate) {
-          fetchTransactions(selectedDate);
-        }
-      } else {
-        message.error("Failed to save category");
-      }
-    } catch (error) {
-      console.error(error);
-      message.error("Something went wrong");
-    } finally {
-      setLoading(false);
-    }
-  };
-
+  // ---------------- UI ----------------
   return (
-    <div className="ml-10">
+    <div className="max-w-3xl mx-auto">
       <Spin spinning={loading}>
-        {/* Forms */}
-        <div className="flex flex-row gap-4 mt-10">
-          <Form
-            className="flex gap-4"
-            onFinish={handleDateSubmit}
-            initialValues={{ date: getToday() }}
+        {/* DATE NAVIGATION */}
+        <div className="flex items-center justify-center gap-6 mt-10">
+          <Button onClick={() => changeDate(-1)}>←</Button>
+
+          <div className="text-lg font-semibold">
+            {selectedDate}
+            <span className="text-blue-500 ml-2">
+              {getWeekDay(selectedDate)}
+            </span>
+          </div>
+
+          <Button
+            onClick={() => changeDate(1)}
+            disabled={isFutureDate(addDays(selectedDate || getToday(), 1))}
           >
-            <Form.Item name="date">
-              <Input type="date" />
-            </Form.Item>
-            <Form.Item>
-              <Button type="primary" htmlType="submit">
-                Find
-              </Button>
-            </Form.Item>
-          </Form>
-
-          <Form className="flex gap-4" onFinish={handleExpCatSubmit}>
-            <Form.Item name="name">
-              <Input type="text" placeholder="expense name" />
-            </Form.Item>
-            <Form.Item>
-              <Button type="primary" htmlType="submit">
-                Save
-              </Button>
-            </Form.Item>
-          </Form>
+            →
+          </Button>
         </div>
-
-        {/* Data Display */}
+        <br />
+        {/* DATA */}
         {data && data.expense?.length > 0 ? (
-          <Card className="w-3xl mt-4">
-            {/* Header */}
+          <Card className="mt-4">
+            {/* HEADER */}
             <div className="flex justify-between mb-6">
               <div>
-                <span className="font-bold">{data?.date?.date}</span>{" "}
-                <span className="bg-blue-400 p-1 font-semibold">
-                  {data?.date?.weekDay}
-                </span>{" "}
-                <span className="text-gray-500">{data?.date?.yearMonth}</span>
+                <span className="font-bold">{selectedDate}</span>
+                <span className="bg-blue-500 px-2 py-1 font-semibold ml-2 text-white rounded">
+                  {getWeekDay(selectedDate)}
+                </span>
               </div>
 
-              <div className="text-red-600 font-bold">₹ {data.total}</div>
+              <div className="text-red-600 font-bold">
+                ₹ {Number(data?.total || 0).toFixed(2)}
+              </div>
             </div>
 
-            {/* Expenses */}
+            {/* LIST */}
             {data.expense.map((item) => (
-              <div
-                key={item.id || item.title}
-                className="grid grid-cols-[25%_55%_20%] mb-2"
-              >
+              <div key={item.id} className="grid grid-cols-[25%_55%_20%] mb-3">
                 <div className="font-semibold text-gray-500">
                   {item.category}
                 </div>
 
                 <div>
-                  <p className="font-semibold text-[12px]">{item.title}</p>
-                  <p className="text-[11px] text-gray-500">{item.payment}</p>
+                  <p className="font-semibold text-sm">{item.title}</p>
+                  <p className="text-xs text-gray-500">{item.payment}</p>
                 </div>
 
-                <div className="text-red-600">₹ {item.amount}</div>
+                <div className="text-red-600 text-right">
+                  ₹ {Number(item.amount || 0).toFixed(2)}
+                </div>
               </div>
             ))}
           </Card>
