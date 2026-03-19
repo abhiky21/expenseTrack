@@ -7,6 +7,8 @@ const app = express();
 app.use(cors());
 app.use(bodyParser.json());
 
+app.use(express.urlencoded({ extended: false }));
+
 app.use("/api", routes);
 
 app.listen(8002, () => {
