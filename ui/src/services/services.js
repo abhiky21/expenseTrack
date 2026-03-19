@@ -48,3 +48,13 @@ export const expCatDel = async (id) => {
     return { message: error, success: false };
   }
 };
+
+// export const fileUpload = async () => {
+//   try {
+//     const { message } = await axios.post("/auth/upload");
+//     return { message, success: true };
+//   } catch (error) {
+//     console.log(error);
+//     return { message: error, success: false };
+//   }
+// };
