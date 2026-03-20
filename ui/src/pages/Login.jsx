@@ -3,9 +3,10 @@
 import { Button, Checkbox, Form, Input, Spin } from "antd";
 import { useState } from "react";
 import { userLogin } from "../services/services";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuthStore } from "../store/auth.store";
 import LoginBgImg from "../assets/login-bg.svg";
+import LoginLogo from "../assets/loginLogo.png";
 
 export default function Login() {
   const { setToken, setUser } = useAuthStore((state) => state);
@@ -57,8 +58,11 @@ export default function Login() {
 
             <div>
               <div className="text-center mb-5 mt-[-100px]!">
-                <div className="text-[30px] xl:text-[40px] leading-none font-medium1 mb-4">
-                  Personal Expense Tracker
+                <div className="flex">
+                  <img className="w-20 h-20" src={LoginLogo} alt="" />
+                  <div className="text-[30px] xl:text-[40px] leading-none font-medium1 mb-4">
+                    Personal Expense Tracker
+                  </div>
                 </div>
                 <div className="text-[24px] text-primary font-semibold">
                   Secure Login
@@ -114,6 +118,9 @@ export default function Login() {
                   >
                     Login
                   </Button>
+                  <p className="pt-10!">
+                    <Link to="/signup">Signup</Link>
+                  </p>
                 </Form.Item>
               </Form>
             </div>

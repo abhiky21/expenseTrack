@@ -5,6 +5,7 @@ import routes from "./src/routes/routes.js";
 
 const app = express();
 app.use(cors());
+app.use("/uploads", express.static("./uploads"));
 app.use(bodyParser.json());
 
 app.use(express.urlencoded({ extended: false }));

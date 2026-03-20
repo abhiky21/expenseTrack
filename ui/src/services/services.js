@@ -18,6 +18,15 @@ export const userLogin = async (email, password) => {
   return { result: data, success: true };
 };
 
+export const userSignup = async (name, email, password) => {
+  const { data } = await axios.post("/auth/signup", {
+    name,
+    email,
+    password,
+  });
+  return { result: data, success: true };
+};
+
 export const transactionDetails = async (date, id) => {
   try {
     const { data } = await axios.post("/expense/list", { date, id });
