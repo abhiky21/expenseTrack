@@ -9,6 +9,7 @@ import Transactions from "../pages/Transactions";
 import Accounts from "../pages/Accounts";
 import Options from "../pages/Options";
 import Profile from "../pages/profile";
+import SignUp from "../pages/signup";
 
 function ModalRoutes() {
   const location = useLocation();
@@ -21,6 +22,7 @@ function ModalRoutes() {
         <Route element={<AuthWrapper />}>
           <Route index element={<Login />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<SignUp />} />
         </Route>
 
         {/* App Routes */}

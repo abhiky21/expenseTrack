@@ -27,6 +27,51 @@ const userLogin = async (req, res) => {
   }
 };
 
+//user sign-up api
+const userSignup = async (req, res) => {
+  try {
+    const { name, email, password } = req.body;
+
+    if (!name || !email || !password) {
+      return res.status(400).json({ message: "All fields are required" });
+    }
+
+    const exists = await db("users").where({ email: email }).first();
+
+    if (exists) {
+      return res.status(400).json({ message: `${email} already exists` });
+    }
+    const hashedPass = encryptPassword(password);
+
+    const userFields = {
+      name: name,
+      email: email,
+      password: hashedPass,
+    };
+
+    await db("users").insert(userFields);
+
+    const fields = ["id", "name", "email", "password", "photo"];
+    const udtl = await db("users").select(fields).where("email", email).first();
+
+    if (udtl.password != hashedPass) {
+      throw new Error("Invalid email or password..");
+    }
+
+    const token = createJwtToken({ id: udtl.id, created: currentDT() });
+    delete udtl.password;
+
+    return res.status(200).json({
+      token,
+      result: udtl,
+      message: "User registered successfully",
+    });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: "Server Error" });
+  }
+};
+
 router.post("/upload", upload.single("profileImage"), async (req, res) => {
   try {
     const id = req.body.userId;
@@ -58,5 +103,7 @@ router.post("/upload", upload.single("profileImage"), async (req, res) => {
 // router.post("/upload", (req, res) => res.send("Hello"));
 
 router.post("/login", userLogin);
+
+router.post("/signup", userSignup);
 
 export default router;

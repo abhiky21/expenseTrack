@@ -22,7 +22,7 @@ const listExpense = async (req, res) => {
     ];
 
     const expense = await db("expense as t")
-      .join("expense_cat as e", "t.expense_cat_id", "e.id")
+      .join("expense_cat as e", "t.category_id", "e.id")
       .join("source as s", "t.payment_id", "s.id")
       .join("users as u", "t.user_id", "u.id")
       .join("day as d", "t.day_id", "d.id")
