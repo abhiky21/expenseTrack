@@ -50,6 +50,10 @@ const Expense = sequelize.define(
         key: "id",
       },
     },
+    day: {
+      type: DataTypes.DATETIME,
+      allowNull: false,
+    },
     user_id: {
       type: DataTypes.INTEGER.UNSIGNED,
       allowNull: true,
@@ -62,7 +66,7 @@ const Expense = sequelize.define(
   {
     tableName: "expense",
     timestamps: true,
-  },
+  }
 );
 
 export default Expense;
