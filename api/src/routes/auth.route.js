@@ -29,10 +29,14 @@ const userLogin = async (req, res) => {
 //user sign-up api
 const userSignup = async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, password, cnf_password } = req.body;
 
-    if (!name || !email || !password) {
+    if (!name || !email || !password || !cnf_password) {
       return res.status(400).json({ message: "All fields are required" });
+    }
+
+    if (password !== cnf_password) {
+      throw new Error("Passwords do not match");
     }
 
     const exists = await db("users").where({ email: email }).first();

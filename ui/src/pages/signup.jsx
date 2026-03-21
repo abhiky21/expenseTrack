@@ -8,17 +8,16 @@ import { useState } from "react";
 export default function SignUp() {
   const { setToken, setUser } = useAuthStore((state) => state);
   const [loading, setLoading] = useState(false);
-  let navigate = useNavigate();
   const [form] = Form.useForm();
+  let navigate = useNavigate();
 
   const onFinish = async (values) => {
     try {
       const { success, result } = await userSignup(
         values.name,
         values.email,
-        values.password,
+        values.password
       );
-      console.log("result: ", result.success);
 
       if (success) {
         navigate("/home");
@@ -32,10 +31,6 @@ export default function SignUp() {
       setLoading(false);
     }
   };
-
-  //   const onFinishFailed = (errorInfo) => {
-  //     console.log("Failed:", errorInfo);
-  //   };
 
   return (
     <div className="flex items-center justify-center py-10 min-h-[80vh] my-10">
@@ -52,9 +47,8 @@ export default function SignUp() {
           form={form}
           layout="vertical"
           style={{ maxWidth: 1000 }}
-          initialValues={{ remember: true, layout: "horizontal" }}
+          // initialValues={{ remember: true, layout: "horizontal" }}
           onFinish={onFinish}
-          //   onFinishFailed={onFinishFailed}
           autoComplete="off"
         >
           <Form.Item

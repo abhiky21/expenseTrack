@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import axios from "./axios";
 
 export const getFeatures = async () => {
@@ -18,13 +19,21 @@ export const userLogin = async (email, password) => {
   return { result: data, success: true };
 };
 
-export const userSignup = async (name, email, password) => {
-  const { data } = await axios.post("/auth/signup", {
-    name,
-    email,
-    password,
-  });
-  return { result: data, success: true };
+export const userSignup = async (name, email, password, cnf_password) => {
+  try {
+    const { data } = await axios.post("/auth/signup", {
+      name,
+      email,
+      password,
+      cnf_password,
+    });
+    return { result: data, success: true };
+  } catch (err) {
+    return {
+      success: false,
+      message: err?.message || "Registration failed",
+    };
+  }
 };
 
 export const transactionDetails = async (date, id) => {
@@ -32,7 +41,6 @@ export const transactionDetails = async (date, id) => {
     const { data } = await axios.post("/expense/list", { date, id });
     return { result: data.result, success: true };
   } catch (error) {
-    console.log(error);
     return { result: null, success: false };
   }
 };
@@ -42,7 +50,6 @@ export const expCatSave = async (name, id) => {
     const { data } = await axios.post("/expense/save", { name, id });
     return { result: data.result, success: true };
   } catch (error) {
-    console.log(error);
     return { result: null, success: false };
   }
 };
@@ -52,7 +59,6 @@ export const expCatDel = async (id) => {
     const { message } = await axios.post("/expense/del", { id });
     return { message, success: true };
   } catch (error) {
-    console.log(error);
     return { message: error, success: false };
   }
 };
