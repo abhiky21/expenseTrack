@@ -26,7 +26,7 @@ const Source = sequelize.define(
   {
     tableName: "source",
     timestamps: true,
-  }
+  },
 );
 
 export default Source;

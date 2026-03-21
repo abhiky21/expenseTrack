@@ -60,8 +60,7 @@ export default function Transaction() {
         // message.error("Failed to fetch transactions");
       }
     } catch (error) {
-      console.error(error);
-
+      message.error(error.message);
       if (currentRequestId !== requestIdRef.current) return;
       message.error("Something went wrong");
     } finally {

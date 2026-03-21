@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { Button, Form, Input } from "antd";
+import { Button, Form, Input, message } from "antd";
 import LoginLogo from "../assets/loginLogo.png";
 import { userSignup } from "../services/services.js";
 import { useAuthStore } from "../store/auth.store.js";
@@ -18,7 +18,9 @@ export default function SignUp() {
         values.email,
         values.password,
       );
-      console.log("result: ", result.success);
+      message.success("Signup successfully.");
+      console.log("success: ", success);
+      console.log("result:", result);
 
       if (success) {
         navigate("/home");
@@ -27,7 +29,8 @@ export default function SignUp() {
         console.log(result);
       }
     } catch (error) {
-      console.error(error);
+      message.error(error.message);
+      message.error(error.response.data.message);
     } finally {
       setLoading(false);
     }
@@ -83,7 +86,6 @@ export default function SignUp() {
           >
             <Input.Password placeholder="Enter password" />
           </Form.Item>
-
           <Form.Item>
             <Button type="primary" htmlType="submit" block loading={loading}>
               Submit
