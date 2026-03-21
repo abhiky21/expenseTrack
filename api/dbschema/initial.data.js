@@ -90,7 +90,6 @@ async function addUserData() {
 
     // 🔁 Clean old data for this user (important for repeat runs)
     await trx("expense").where({ user_id: userId }).del();
-    await trx("day").where({ user_id: userId }).del();
     await trx("expense_cat").where({ user_id: userId }).del();
     await trx("source").where({ user_id: userId }).del();
 
