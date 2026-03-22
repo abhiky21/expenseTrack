@@ -1,11 +1,11 @@
 import { Avatar, Button, Space, Spin } from "antd";
 import { UserOutlined } from "@ant-design/icons";
-import React from "react";
-import PIupload from "../utils/PIupload";
 import { useAuthStore } from "../store/auth.store";
+import PIupload from "../utils/PIupload";
 import ComingSoon from "../components/ComingSoon";
 import DoughnutChart from "../utils/DoughnutChart";
 import LineChart from "../utils/LineChart";
+
 export default function Profile() {
   const { user } = useAuthStore();
 
@@ -16,6 +16,7 @@ export default function Profile() {
       <p className="text-4xl mb-6">Profile</p>
       <div className="grid gap-6 grid-cols-1 lg:grid-cols-2 xl:grid-cols-[300px_1fr_300px]">
         {/* Left Profile Card */}
+
         <div className="flex justify-center overflow-hidden bg-white rounded-xl max-w-[300px]  row-span-2">
           <div className="bg-sky-800 h-24 w-screen relative rounded-b-4xl">
             <div className="flex flex-col pt-10 gap-2 items-center">
@@ -69,23 +70,31 @@ export default function Profile() {
             </div>
           </div>
         </div>
+
         {/* Center top card */}
+
         <div className=" bg-white rounded ">
-          <p>Your Expense Snapshot</p>
+          <p className="">Your Expense Snapshot</p>
           <div className="flex justify-between">
             <DoughnutChart />
             <LineChart />
           </div>
         </div>
+
         {/* Right top card */}
+
         <div className="bg-white rounded w-full">
           <ComingSoon />
         </div>
+
         {/* Right bottom card */}
+
         <div className="bg-white rounded w-full">
           <ComingSoon />
         </div>
+
         {/* Center bottom card */}
+
         <div className="bg-white rounded w-full">
           <ComingSoon />
         </div>
