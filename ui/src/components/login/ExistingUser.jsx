@@ -1,7 +1,7 @@
 import { Button, Form, Input } from "antd";
 
 const inputStyle = {
-  width: 380,
+  width: 350,
   height: 50,
   borderRadius: 10,
 };

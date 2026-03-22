@@ -4,18 +4,20 @@ import React from "react";
 import PIupload from "../utils/PIupload";
 import { useAuthStore } from "../store/auth.store";
 import ComingSoon from "../components/ComingSoon";
-
+import DoughnutChart from "../utils/DoughnutChart";
+import LineChart from "../utils/LineChart";
 export default function Profile() {
   const { user } = useAuthStore();
 
   const imageUrl = user?.photo ? `http://localhost:8002${user.photo}` : null;
 
   return (
-    <div className="mt-10 m-20 ">
-      <p className="text-4xl">Profile</p>
-      <div className="grid grid-row-2 grid-cols-3  gap-4">
-        <div className="flex justify-center overflow-hidden  bg-white rounded-xl h-[400px] ">
-          <div className="bg-sky-800 h-30 w-screen relative">
+    <div className="mt-10 m-10">
+      <p className="text-4xl mb-6">Profile</p>
+      <div className="grid gap-6 grid-cols-1 lg:grid-cols-2 xl:grid-cols-[300px_1fr_300px]">
+        {/* Left Profile Card */}
+        <div className="flex justify-center overflow-hidden bg-white rounded-xl max-w-[300px]  row-span-2">
+          <div className="bg-sky-800 h-24 w-screen relative rounded-b-4xl">
             <div className="flex flex-col pt-10 gap-2 items-center">
               <Space vertical size={32}>
                 <Avatar
@@ -29,34 +31,62 @@ export default function Profile() {
                 <PIupload />
               </div>
               <h1 className="text-3xl font-bold">{user.name}</h1>
-              <div className="flex gap-40 mt-4">
+              <div className="flex gap-10 mt-4">
                 <Button className="bg-gray-100!">Edit Profile</Button>
                 <Button className="bg-green-400!">Transaction</Button>
               </div>
-              <div className="grid lg:grid-cols-[100px_1fr] xl:grid-cols-[200px_1fr] pt-2 font-semibold">
-                <p>Name : </p>
-                <p>{user.name}</p>
-                <p>Email: </p>
-                <p>{user.email}</p>
-                <p>Gender:</p>
-                <p>Male</p>
-                <p>country: </p>
-                <p>India</p>
-                <p>state: </p>
-                <p>Delhi</p>
-                <p>Language: </p>
-                <p>Hindi</p>
+              <div className="pt-2 font-semibold space-y-2">
+                <div className="flex">
+                  <p className="w-24">Name:</p>
+                  <p>{user.name}</p>
+                </div>
+
+                <div className="flex">
+                  <p className="w-24">Email:</p>
+                  <p>{user.email}</p>
+                </div>
+
+                <div className="flex">
+                  <p className="w-24">Gender:</p>
+                  <p>Male</p>
+                </div>
+
+                <div className="flex">
+                  <p className="w-24">Country:</p>
+                  <p>India</p>
+                </div>
+
+                <div className="flex">
+                  <p className="w-24">State:</p>
+                  <p>Delhi</p>
+                </div>
+
+                <div className="flex">
+                  <p className="w-24">Language:</p>
+                  <p>Hindi</p>
+                </div>
               </div>
             </div>
           </div>
         </div>
-        <div className="bg-white rounded">
+        {/* Center top card */}
+        <div className=" bg-white rounded ">
+          <p>Your Expense Snapshot</p>
+          <div className="flex justify-between">
+            <DoughnutChart />
+            <LineChart />
+          </div>
+        </div>
+        {/* Right top card */}
+        <div className="bg-white rounded w-full">
           <ComingSoon />
         </div>
-        <div className="bg-white rounded">
+        {/* Right bottom card */}
+        <div className="bg-white rounded w-full">
           <ComingSoon />
         </div>
-        <div className="bg-white rounded">
+        {/* Center bottom card */}
+        <div className="bg-white rounded w-full">
           <ComingSoon />
         </div>
       </div>

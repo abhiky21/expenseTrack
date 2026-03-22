@@ -2,7 +2,7 @@
 import { Button, Form, Input } from "antd";
 
 const inputStyle = {
-  width: 380,
+  width: 350,
   height: 50,
   borderRadius: 10,
 };
@@ -31,36 +31,36 @@ export default function NewUser({ onFinish, loading }) {
     >
       <Form.Item
         name="name"
-        // rules={[
-        //   {
-        //     required: true,
-        //     message: "Please enter your name",
-        //   },
-        // ]}
+        rules={[
+          {
+            required: true,
+            message: "Please enter your name",
+          },
+        ]}
       >
         <Input placeholder="Enter your name" style={inputStyle} />
       </Form.Item>
 
       <Form.Item
         name="email"
-        // rules={[
-        //   {
-        //     required: true,
-        //     message: "Please enter your name",
-        //   },
-        // ]}
+        rules={[
+          {
+            required: true,
+            message: "Please enter your email",
+          },
+        ]}
       >
         <Input placeholder="Enter your email" style={inputStyle} />
       </Form.Item>
 
       <Form.Item
         name="password"
-        // rules={[
-        //   {
-        //     required: true,
-        //     message: "Please enter a password",
-        //   },
-        // ]}
+        rules={[
+          {
+            required: true,
+            message: "Please enter a password",
+          },
+        ]}
       >
         <Input.Password placeholder="Enter your password" style={inputStyle} />
       </Form.Item>
@@ -68,20 +68,20 @@ export default function NewUser({ onFinish, loading }) {
       <Form.Item
         name="cnf_password"
         dependencies={["password"]}
-        // rules={[
-        //   {
-        //     required: true,
-        //     message: "Please confirm your password",
-        //   },
-        //   ({ getFieldValue }) => ({
-        //     validator(_, value) {
-        //       if (!value || getFieldValue("password") === value) {
-        //         return Promise.resolve();
-        //       }
-        //       return Promise.reject(new Error("Passwords do not match"));
-        //     },
-        //   }),
-        // ]}
+        rules={[
+          {
+            required: true,
+            message: "Please confirm your password",
+          },
+          ({ getFieldValue }) => ({
+            validator(_, value) {
+              if (!value || getFieldValue("password") === value) {
+                return Promise.resolve();
+              }
+              return Promise.reject(new Error("Passwords do not match"));
+            },
+          }),
+        ]}
       >
         <Input.Password placeholder="Confirm password" style={inputStyle} />
       </Form.Item>

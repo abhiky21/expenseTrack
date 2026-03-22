@@ -24,12 +24,10 @@ export default function Login() {
         navigate("/home");
         setUser(result.result);
         setToken(result.token);
-        console.log(result);
       } else {
         message.error(result?.message || "Login failed");
       }
     } catch (error) {
-      console.error(error);
       message.error(error.message || "An error occurred during login");
     } finally {
       setLoading(false);
@@ -44,14 +42,13 @@ export default function Login() {
         values.name,
         values.email,
         values.password,
-        values.cnf_password
+        values.cnf_password,
       );
 
       if (success) {
         navigate("/home");
         setUser(result.result);
         setToken(result.token);
-        console.log(result);
       } else {
         message.error(result?.message || "Registration failed");
       }
@@ -69,7 +66,7 @@ export default function Login() {
       style={{ backgroundImage: `url(${loginBg})` }}
     >
       <div className="w-full h-full flex items-center justify-end pr-30">
-        <div className="w-120 h-fit bg-white rounded-2xl flex flex-col items-center p-10 gap-8">
+        <div className="w-130 h-fit bg-white rounded-2xl flex flex-col items-center p-10 gap-8">
           <div className="flex flex-col items-center gap-2">
             <img className="size-20" src={loginLogo} alt="Logo" />
             <span className="text-3xl font-medium">
