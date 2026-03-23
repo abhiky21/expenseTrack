@@ -1,4 +1,7 @@
 import { Doughnut } from "react-chartjs-2";
+import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
+
+ChartJS.register(ArcElement, Tooltip, Legend);
 
 const DoughnutChart = () => {
   const data = {
@@ -24,8 +27,9 @@ const DoughnutChart = () => {
   };
 
   return (
-    <div style={{ width: "300px", height: "300px" }}>
-      <Doughnut data={data} options={options} />;
+    <div style={{ width: "250px", height: "250px" }}>
+      <p className="pl-6 py-6 text-2xl font-semibold">Spending Breakdown</p>
+      <Doughnut data={data} />
     </div>
   );
 };

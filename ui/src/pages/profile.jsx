@@ -1,4 +1,4 @@
-import { Avatar, Button, Space, Spin } from "antd";
+import { Avatar, Button, Card, Space, Spin } from "antd";
 import { UserOutlined } from "@ant-design/icons";
 import { useAuthStore } from "../store/auth.store";
 import PIupload from "../utils/PIupload";
@@ -9,25 +9,28 @@ import LineChart from "../utils/LineChart";
 export default function Profile() {
   const { user } = useAuthStore();
 
+  const layout = {
+    borderRadius: "20px",
+  };
+
   const imageUrl = user?.photo ? `http://localhost:8002${user.photo}` : null;
 
   return (
     <div className="mt-10 m-10">
       <p className="text-4xl mb-6">Profile</p>
-      <div className="grid gap-6 grid-cols-1 lg:grid-cols-2 xl:grid-cols-[300px_1fr_300px]">
+      <div className="grid gap-6 grid-cols-1 2xl:grid-cols-[300px_1fr] 3xl:grid-cols-[300px_1fr_300px]">
         {/* Left Profile Card */}
 
-        <div className="flex justify-center overflow-hidden bg-white rounded-xl max-w-[300px]  row-span-2">
+        <div className="flex bg-white justify-center overflow-hidden rounded-3xl  max-w-[300px]  ">
+          {/* <Card style={{ padding: "0px" }}> */}
           <div className="bg-sky-800 h-24 w-screen relative rounded-b-4xl">
-            <div className="flex flex-col pt-10 gap-2 items-center">
-              <Space vertical size={32}>
-                <Avatar
-                  shape="square"
-                  size={96}
-                  src={imageUrl}
-                  icon={!imageUrl && <UserOutlined />}
-                />
-              </Space>
+            <div className="flex flex-col pt-10 gap-2 items-center z-1">
+              <Avatar
+                shape="square"
+                size={96}
+                src={imageUrl}
+                icon={!imageUrl && <UserOutlined />}
+              />
               <div className="relative left-14 bottom-10 ">
                 <PIupload />
               </div>
@@ -69,34 +72,38 @@ export default function Profile() {
               </div>
             </div>
           </div>
+          {/* </Card> */}
         </div>
 
         {/* Center top card */}
+        <div className="min-w-[600px] flex flex-col gap-6">
+          <Card style={layout}>
+            <div className="flex justify-between rounded-2xl">
+              <DoughnutChart />
+              <LineChart />
+            </div>
+          </Card>
+          {/* Right bottom card */}
 
-        <div className=" bg-white rounded ">
-          <p className="">Your Expense Snapshot</p>
-          <div className="flex justify-between">
-            <DoughnutChart />
-            <LineChart />
-          </div>
+          <Card style={layout}>
+            <div className="flex justify-between">
+              <DoughnutChart />
+              <LineChart />
+            </div>
+          </Card>
         </div>
 
         {/* Right top card */}
+        <div className="  max-w-[300px] flex flex-col gap-6">
+          <Card style={layout}>
+            <p>Quick Action</p>
+            <ComingSoon />
+          </Card>
+          <Card style={layout}>
+            <p>Recent</p>
 
-        <div className="bg-white rounded w-full">
-          <ComingSoon />
-        </div>
-
-        {/* Right bottom card */}
-
-        <div className="bg-white rounded w-full">
-          <ComingSoon />
-        </div>
-
-        {/* Center bottom card */}
-
-        <div className="bg-white rounded w-full">
-          <ComingSoon />
+            <ComingSoon />
+          </Card>
         </div>
       </div>
     </div>
