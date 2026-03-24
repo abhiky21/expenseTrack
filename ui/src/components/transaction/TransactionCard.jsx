@@ -57,7 +57,7 @@ export default function Transaction() {
         cacheRef.current[date] = result;
       } else {
         setData(null);
-        // message.error("Failed to fetch transactions");
+        message.error("Failed to fetch transactions");
       }
     } catch (error) {
       message.error(error.message);

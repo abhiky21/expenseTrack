@@ -4,18 +4,20 @@ import { transactionDetails } from "../../services/services";
 import { Empty, Spin, App, Card } from "antd";
 
 export default function RecentTran() {
-  const { message } = App.useApp();
-  const { user } = useAuthStore();
   const [data, setData] = useState();
   const [loading, setLoading] = useState(false);
 
+  const { user } = useAuthStore();
+
   const getToday = () => new Date().toISOString().split("T")[0];
 
+  // ---------------- FETCH ----------------
   const fetchRecTransaction = async (date) => {
     if (!user?.id) return;
 
+    setLoading(true);
+
     try {
-      setLoading(true);
       const { success, result } = await transactionDetails(date, user.id);
 
       if (success) {
@@ -31,19 +33,22 @@ export default function RecentTran() {
     }
   };
 
+  // ---------------- INIT ----------------
   useEffect(() => {
     if (!user?.id) return;
+
     const today = getToday();
     fetchRecTransaction(today);
   }, [user?.id]);
 
+  // ---------------- UI ----------------
   return (
     <div>
       <p className="text-2xl font-bold pb-4">Recent Transaction</p>
       <Spin spinning={loading}>
         {data && data.expense?.length > 0 ? (
           <div
-            className="mt-4 overflow-scroll max-h-[200px]"
+            className="mt-4 overflow-scroll max-h-[200px] min-w-[300px]"
             id="scrollbar-hide"
           >
             {/* LIST */}
@@ -52,13 +57,8 @@ export default function RecentTran() {
                 key={item.id}
                 className="grid grid-cols-[25%_55%_20%] mb-3 pb-2 border-b border-gray-300"
               >
-                {/* <div className="font-semibold text-gray-500">
-                  {item.category}
-                </div> */}
-
                 <div>
                   <p className="font-semibold text-xl">{item.title}</p>
-                  {/* <p className="text-sm text-gray-500">{item.payment}</p> */}
                 </div>
 
                 <div className="text-red-600 text-right text-lg font-semibold">

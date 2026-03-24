@@ -1,8 +1,7 @@
-import { Avatar, Button, Card, Space, Spin } from "antd";
+import { Avatar, Button, Card } from "antd";
 import { UserOutlined } from "@ant-design/icons";
 import { useAuthStore } from "../store/auth.store";
 import PIupload from "../utils/PIupload";
-import ComingSoon from "../components/ComingSoon";
 import DoughnutChart from "../utils/DoughnutChart";
 import LineChart from "../utils/LineChart";
 import RecentTran from "../components/ProfileComp/RecentTran";
@@ -19,13 +18,11 @@ export default function Profile() {
   return (
     <div className="mt-10 m-10">
       <p className="text-4xl mb-6">Profile</p>
-      <div className="grid gap-6 grid-cols-1 2xl:grid-cols-[300px_1fr] 3xl:grid-cols-[300px_1fr_300px]">
+      <div className="grid gap-6 grid-cols-1 xl:grid-cols-[300px_1fr] 2xl:grid-cols-[300px_1fr_300px] 3xl:grid-cols-[300px_1fr_300px]">
         {/* Left Profile Card */}
-
-        <div className="flex bg-white justify-center overflow-hidden rounded-3xl  max-w-[300px]  ">
-          {/* <Card style={{ padding: "0px" }}> */}
+        <div className="flex justify-center bg-white overflow-hidden rounded-3xl min-w-[300px] min-h-[400px]">
           <div className="bg-sky-800 h-24 w-screen relative rounded-b-4xl">
-            <div className="flex flex-col pt-10 gap-2 items-center z-1">
+            <div className="flex flex-col pt-10 gap-2 items-center">
               <Avatar
                 shape="square"
                 size={96}
@@ -73,7 +70,6 @@ export default function Profile() {
               </div>
             </div>
           </div>
-          {/* </Card> */}
         </div>
 
         {/* Center top card */}
@@ -84,8 +80,6 @@ export default function Profile() {
               <LineChart />
             </div>
           </Card>
-          {/* Right bottom card */}
-
           <Card style={layout}>
             <p className="text-2xl font-bold pb-4">Quick Summary</p>
             <div className="grid grid-cols-[33%_33%_34%] text-center text-2xl font-semibold">
@@ -106,7 +100,7 @@ export default function Profile() {
         </div>
 
         {/* Right top card */}
-        <div className="  max-w-[300px] flex flex-row xl:flex-col gap-6">
+        <div className="max-w-[300px] flex flex-row 2xl:flex-col gap-6">
           <Card style={layout}>
             <p className="text-2xl font-bold pb-4">Quick Actions</p>
             <div className="flex flex-col gap-2">
