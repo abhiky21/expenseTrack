@@ -5,12 +5,20 @@ ChartJS.register(ArcElement, Tooltip, Legend);
 
 const DoughnutChart = () => {
   const data = {
-    labels: ["Red", "Blue", "Yellow"],
+    labels: ["Red", "Blue", "Yellow", "Green", "Black"],
     datasets: [
       {
         label: "Votes",
-        data: [12, 19, 7],
-        backgroundColor: ["#ff6384", "#36a2eb", "#ffce56"],
+        data: [12, 19, 7, 1, 5],
+        backgroundColor: [
+          "#ff6384",
+          "#36a2eb",
+          "#ffce56",
+          "#35F505",
+          "#F59D05",
+          "#FF00A3",
+          "#000000",
+        ],
         borderWidth: 1,
       },
     ],
@@ -21,7 +29,7 @@ const DoughnutChart = () => {
     maintainAspectRation: false,
     plugins: {
       legend: {
-        position: "bottom",
+        display: false,
       },
     },
   };
@@ -29,7 +37,7 @@ const DoughnutChart = () => {
   return (
     <div style={{ width: "250px", height: "250px" }}>
       <p className="pl-6 py-6 text-2xl font-semibold">Spending Breakdown</p>
-      <Doughnut data={data} />
+      <Doughnut data={data} options={options} />
     </div>
   );
 };

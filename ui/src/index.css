@@ -15,6 +15,10 @@
   --breakpoint-6xl: 2600px;
 }
 
+#scrollbar-hide::-webkit-scrollbar {
+  @apply hidden;
+}
+
 .ant-card-body {
   padding: 0px;
 }

@@ -5,6 +5,7 @@ import PIupload from "../utils/PIupload";
 import ComingSoon from "../components/ComingSoon";
 import DoughnutChart from "../utils/DoughnutChart";
 import LineChart from "../utils/LineChart";
+import RecentTran from "../components/ProfileComp/RecentTran";
 
 export default function Profile() {
   const { user } = useAuthStore();
@@ -86,23 +87,38 @@ export default function Profile() {
           {/* Right bottom card */}
 
           <Card style={layout}>
-            <div className="flex justify-between">
-              <DoughnutChart />
-              <LineChart />
+            <p className="text-2xl font-bold pb-4">Quick Summary</p>
+            <div className="grid grid-cols-[33%_33%_34%] text-center text-2xl font-semibold">
+              <div className="pr-6 py-2 border-r-2 border-gray-200">
+                <p className="text-gray-700">Total Monthly Budget</p>
+                <p className="font-bold text-4xl">₹ 40,000</p>
+              </div>
+              <div className="border-r-2 border-gray-200">
+                <p className="text-gray-700">Spent</p>
+                <p className="font-bold text-4xl">₹ 10,000</p>
+              </div>
+              <div className="text-green-600">
+                <p>Savings</p>
+                <p className="font-bold text-4xl">₹ 30,000</p>
+              </div>
             </div>
           </Card>
         </div>
 
         {/* Right top card */}
-        <div className="  max-w-[300px] flex flex-col gap-6">
+        <div className="  max-w-[300px] flex flex-row xl:flex-col gap-6">
           <Card style={layout}>
-            <p>Quick Action</p>
-            <ComingSoon />
+            <p className="text-2xl font-bold pb-4">Quick Actions</p>
+            <div className="flex flex-col gap-2">
+              <Button className="bg-sky-900! text-white!">Add Expense</Button>
+              <Button className="bg-green-700! text-white!">
+                Set a New Goal
+              </Button>
+              <Button className="bg-gray-100! ">View Monthely Report</Button>
+            </div>
           </Card>
           <Card style={layout}>
-            <p>Recent</p>
-
-            <ComingSoon />
+            <RecentTran />
           </Card>
         </div>
       </div>

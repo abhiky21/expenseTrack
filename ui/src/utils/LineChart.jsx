@@ -47,7 +47,7 @@ const LineChart = () => {
 
   return (
     <div style={{ width: "300px", height: "300px" }}>
-      <Line data={data} options={options} />;
+      <Line data={data} options={options} />
     </div>
   );
 };
