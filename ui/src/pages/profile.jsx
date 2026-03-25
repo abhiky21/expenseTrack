@@ -1,12 +1,15 @@
-import { Avatar, Button, Card } from "antd";
+import { Avatar, Button, Card, Form, Input } from "antd";
 import { UserOutlined } from "@ant-design/icons";
 import { useAuthStore } from "../store/auth.store";
 import PIupload from "../utils/PIupload";
 import DoughnutChart from "../utils/DoughnutChart";
 import LineChart from "../utils/LineChart";
 import RecentTran from "../components/ProfileComp/RecentTran";
+import { useState } from "react";
 
 export default function Profile() {
+  const [editProfile, setEditProfile] = useState(false);
+
   const { user } = useAuthStore();
 
   const layout = {
@@ -33,41 +36,108 @@ export default function Profile() {
                 <PIupload />
               </div>
               <h1 className="text-3xl font-bold">{user.name}</h1>
-              <div className="flex gap-10 mt-4">
-                <Button className="bg-gray-100!">Edit Profile</Button>
-                <Button className="bg-green-400!">Transaction</Button>
-              </div>
-              <div className="pt-2 font-semibold space-y-2">
-                <div className="flex">
-                  <p className="w-24">Name:</p>
-                  <p>{user.name}</p>
+              {!editProfile && (
+                <div className="flex gap-10 mt-4">
+                  <Button
+                    className="bg-gray-100!"
+                    onClick={() => setEditProfile(true)}
+                  >
+                    Edit Profile
+                  </Button>
+                  <Button className="bg-green-400!">Transaction</Button>
                 </div>
+              )}
+              {editProfile ? (
+                <Form
+                  name="signup"
+                  // form={form}
+                  layout="verticle"
+                  // onFinish={onFinish}
+                  autoComplete="off"
+                  // style={formStyle}
+                >
+                  <Form.Item
+                    name="name"
+                    rules={[
+                      {
+                        required: true,
+                        message: "Please enter your name",
+                      },
+                    ]}
+                  >
+                    <Input placeholder="Enter your name" />
+                  </Form.Item>
 
-                <div className="flex">
-                  <p className="w-24">Email:</p>
-                  <p>{user.email}</p>
-                </div>
+                  <Form.Item
+                    name="phone"
+                    rules={[
+                      {
+                        required: true,
+                        message: "Please enter your phone no.",
+                      },
+                    ]}
+                  >
+                    <Input placeholder="Enter your phone no." />
+                  </Form.Item>
 
-                <div className="flex">
-                  <p className="w-24">Gender:</p>
-                  <p>Male</p>
-                </div>
+                  <Form.Item
+                    name="language"
+                    rules={[
+                      {
+                        required: true,
+                        message: "Please enter language",
+                      },
+                    ]}
+                  >
+                    <Input.Password
+                      placeholder="Enter your language"
+                      // style={inputStyle}
+                    />
+                  </Form.Item>
+                  <Form.Item>
+                    <Button
+                      type="primary"
+                      htmlType="submit"
+                      // loading={loading}
+                      onClick={() => setEditProfile(false)}
+                    >
+                      Save
+                    </Button>
+                  </Form.Item>
+                </Form>
+              ) : (
+                <div className="pt-2 font-semibold space-y-2">
+                  <div className="flex">
+                    <p className="w-24">Name:</p>
+                    <p>{user.name}</p>
+                  </div>
 
-                <div className="flex">
-                  <p className="w-24">Country:</p>
-                  <p>India</p>
-                </div>
+                  <div className="flex">
+                    <p className="w-24">Email:</p>
+                    <p>{user.email}</p>
+                  </div>
 
-                <div className="flex">
-                  <p className="w-24">State:</p>
-                  <p>Delhi</p>
-                </div>
+                  <div className="flex">
+                    <p className="w-24">Gender:</p>
+                    <p>Male</p>
+                  </div>
 
-                <div className="flex">
-                  <p className="w-24">Language:</p>
-                  <p>Hindi</p>
+                  <div className="flex">
+                    <p className="w-24">Country:</p>
+                    <p>India</p>
+                  </div>
+
+                  <div className="flex">
+                    <p className="w-24">State:</p>
+                    <p>Delhi</p>
+                  </div>
+
+                  <div className="flex">
+                    <p className="w-24">Language:</p>
+                    <p>Hindi</p>
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
         </div>
