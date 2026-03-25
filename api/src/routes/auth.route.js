@@ -7,6 +7,11 @@ const router = Router({ mergeParams: true });
 const userLogin = async (req, res) => {
   try {
     const { email, password } = req.body;
+
+    if (!email || !password) {
+      return res.status(400).json({ message: "All fields are required" });
+    }
+
     const fields = ["id", "name", "email", "password", "photo"];
     const udtl = await db("users").select(fields).where("email", email).first();
     if (!udtl) {

@@ -75,6 +75,7 @@ export default function Profile() {
         {/* Center top card */}
         <div className="min-w-[600px] flex flex-col gap-6">
           <Card style={layout}>
+            <p>Financial Snapshot</p>
             <div className="flex justify-between rounded-2xl">
               <DoughnutChart />
               <LineChart />
@@ -100,8 +101,8 @@ export default function Profile() {
         </div>
 
         {/* Right top card */}
-        <div className="max-w-[300px] flex flex-row 2xl:flex-col gap-6">
-          <Card style={layout}>
+        <div className="min-w-[300px] flex flex-row 2xl:flex-col gap-6">
+          <Card style={layout} className="min-w-[300px]!">
             <p className="text-2xl font-bold pb-4">Quick Actions</p>
             <div className="flex flex-col gap-2">
               <Button className="bg-sky-900! text-white!">Add Expense</Button>

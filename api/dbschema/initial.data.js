@@ -144,6 +144,7 @@ async function addUserData() {
         category_id: categoryId,
         payment_id: sourceId,
         day_id: dayId,
+        day: "2026-03-10",
         user_id: userId,
         createdAt: now,
         updatedAt: now,

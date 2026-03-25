@@ -17,9 +17,11 @@ export default function Login() {
   let navigate = useNavigate();
 
   const login = async (value) => {
+    console.log(value);
     try {
-      setLoading(true);
+      // setLoading(true);
       const { success, result } = await userLogin(value.email, value.password);
+      console.log("result", result);
       if (success) {
         navigate("/home");
         setUser(result.result);

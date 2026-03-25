@@ -16,6 +16,7 @@ export const userLogin = async (email, password) => {
     email,
     password,
   });
+  console.log(data);
   return { result: data, success: true };
 };
 

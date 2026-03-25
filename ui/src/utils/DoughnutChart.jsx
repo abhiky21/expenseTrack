@@ -35,8 +35,8 @@ const DoughnutChart = () => {
   };
 
   return (
-    <div style={{ width: "250px", height: "250px" }}>
-      <p className="pl-6 py-6 text-2xl font-semibold">Spending Breakdown</p>
+    <div className="w-[200px] h-[200px] 2xl:h-[250px] 2xl:w-[250px]">
+      <p className="pl-6 pb-6 text-2xl font-semibold">Spending Breakdown</p>
       <Doughnut data={data} options={options} />
     </div>
   );

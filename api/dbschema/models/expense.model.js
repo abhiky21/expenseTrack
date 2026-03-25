@@ -51,7 +51,7 @@ const Expense = sequelize.define(
       },
     },
     day: {
-      type: DataTypes.DATETIME,
+      type: DataTypes.DATE,
       allowNull: false,
     },
     user_id: {

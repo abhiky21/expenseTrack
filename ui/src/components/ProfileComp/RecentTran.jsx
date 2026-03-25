@@ -30,6 +30,8 @@ export default function RecentTran() {
     } catch (error) {
       message.error(error.message);
       message.error("Something went wrong");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -43,14 +45,11 @@ export default function RecentTran() {
 
   // ---------------- UI ----------------
   return (
-    <div>
+    <div className="max-h-[200px] min-w-[300px]">
       <p className="text-2xl font-bold pb-4">Recent Transaction</p>
       <Spin spinning={loading}>
         {data && data.expense?.length > 0 ? (
-          <div
-            className="mt-4 overflow-scroll max-h-[200px] min-w-[300px]"
-            id="scrollbar-hide"
-          >
+          <div className="mt-4 overflow-scroll " id="scrollbar-hide">
             {/* LIST */}
             {data.expense.map((item) => (
               <div
@@ -69,7 +68,7 @@ export default function RecentTran() {
           </div>
         ) : (
           <div className="mt-10">
-            <Empty description="No transactions found" />
+            <Empty description="No recent transactions found" />
           </div>
         )}
       </Spin>
