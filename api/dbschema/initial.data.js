@@ -144,10 +144,8 @@ async function addUserData() {
         category_id: categoryId,
         payment_id: sourceId,
         day_id: dayId,
-        day: "2026-03-10",
+        created: `${date} ${randomTime()}`,
         user_id: userId,
-        createdAt: now,
-        updatedAt: now,
       }));
 
       await trx("expense").insert(expenses);

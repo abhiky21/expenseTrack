@@ -40,22 +40,24 @@ export function pickValues(obj, keys) {
   return obj2;
 }
 
-export function trim(obj) {
-  if (typeof obj === "string") {
-    return obj.trim();
+export function trim(value) {
+  if (typeof value === "string") {
+    return value.trim();
   }
 
-  if (typeof obj === "object") {
-    const newObj = { ...obj };
-    for (let i in newObj) {
-      if (typeof newObj[i] === "string") {
-        newObj[i] = newObj[i].trim();
-      }
+  if (Array.isArray(value)) {
+    return value.map(trim);
+  }
+
+  if (value && typeof value === "object") {
+    const newObj = {};
+    for (const key in value) {
+      newObj[key] = trim(value[key]);
     }
     return newObj;
   }
 
-  return obj;
+  return value;
 }
 
 export default db;

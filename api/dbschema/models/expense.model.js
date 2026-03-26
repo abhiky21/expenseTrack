@@ -10,22 +10,27 @@ const Expense = sequelize.define(
       allowNull: false,
       autoIncrement: true,
     },
+
     title: {
       type: DataTypes.STRING,
       allowNull: false,
     },
+
     amount: {
-      type: DataTypes.FLOAT,
+      type: DataTypes.DECIMAL(10, 2),
       allowNull: false,
     },
+
     time: {
       type: DataTypes.STRING,
       allowNull: false,
     },
+
     details: {
       type: DataTypes.STRING,
-      allowNull: false,
+      allowNull: true,
     },
+
     category_id: {
       type: DataTypes.INTEGER,
       allowNull: false,
@@ -34,6 +39,7 @@ const Expense = sequelize.define(
         key: "id",
       },
     },
+
     payment_id: {
       type: DataTypes.INTEGER.UNSIGNED,
       allowNull: false,
@@ -42,6 +48,7 @@ const Expense = sequelize.define(
         key: "id",
       },
     },
+
     day_id: {
       type: DataTypes.INTEGER,
       allowNull: false,
@@ -50,10 +57,12 @@ const Expense = sequelize.define(
         key: "id",
       },
     },
-    day: {
+
+    created: {
       type: DataTypes.DATE,
       allowNull: false,
     },
+
     user_id: {
       type: DataTypes.INTEGER.UNSIGNED,
       allowNull: true,
@@ -65,8 +74,8 @@ const Expense = sequelize.define(
   },
   {
     tableName: "expense",
-    timestamps: true,
-  },
+    timestamps: false,
+  }
 );
 
 export default Expense;

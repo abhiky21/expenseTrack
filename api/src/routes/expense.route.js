@@ -1,56 +1,59 @@
-import db from "../db.js";
+import db, { trim } from "../db.js";
 import { Router } from "express";
 import { currentDF, currentDY, totalAmount } from "../utils/utils.js";
 const router = Router({ mergeParams: true });
 
 const listExpense = async (req, res) => {
+  return res.status(200).json({ message: "Working", result: req.user });
   try {
-    const { date, id } = req.body;
+    let { created_from, created_to, id } = trim(req.query || {});
 
     const fields = [
-      "t.id",
-      "t.title",
-      "t.amount",
-      "t.time",
-      "t.details",
-      "e.name as category",
+      "e.id",
+      "e.title",
+      "e.amount",
+      "e.details",
+      "e.created",
+      "ec.name as category",
       "s.type as payment",
-      "u.name as user",
-      "d.date as day",
-      "d.total as total",
-      "d.id as day_id",
     ];
 
-    const expense = await db("expense as t")
-      .join("expense_cat as e", "t.category_id", "e.id")
-      .join("source as s", "t.payment_id", "s.id")
-      .join("users as u", "t.user_id", "u.id")
-      .join("day as d", "t.day_id", "d.id")
-      .select(fields)
-      .where({ "d.date": currentDF(date), "u.id": id });
+    const query = db("expense as e")
+      .join("expense_cat as ec", "e.category_id", "ec.id")
+      .join("source as s", "e.payment_id", "s.id")
+      .select(fields);
 
-    if (!expense.length) {
-      return res
-        .status(404)
-        .json({ result: null, message: "No expenses found" });
+    if (id) {
+      query.where("e.id", id);
     }
 
-    const response = {
-      id: expense[0].day_id,
-      date: currentDY(expense[0].day),
-      total: totalAmount(expense),
-      expense: expense.map((t) => ({
-        id: t.id,
-        title: t.title,
-        amount: t.amount,
-        time: t.time,
-        details: t.details,
-        expense_cat: t.expense_cat,
-        payment: t.payment,
-      })),
-    };
+    // CASE 1: both dates
+    if (created_from && created_to) {
+      const start = `${created_from} 00:00:00`;
 
-    return res.status(200).json({ result: response });
+      const endDate = new Date(created_to);
+      endDate.setDate(endDate.getDate() + 1);
+      const end = endDate.toISOString().slice(0, 19).replace("T", " ");
+
+      query.where("e.created", ">=", start).andWhere("e.created", "<", end);
+    }
+
+    // CASE 2: single date
+    else if (created_from || created_to) {
+      const date = created_from || created_to;
+
+      const start = `${date} 00:00:00`;
+
+      const endDate = new Date(date);
+      endDate.setDate(endDate.getDate() + 1);
+      const end = endDate.toISOString().slice(0, 19).replace("T", " ");
+
+      query.where("e.created", ">=", start).andWhere("e.created", "<", end);
+    }
+
+    const result = await query;
+
+    return res.status(200).json({ result });
   } catch (error) {
     console.error(error);
     return res.status(500).json({ message: "Server Error" });
@@ -102,6 +105,6 @@ const expCatDel = async (req, res) => {
   }
 };
 
-router.post("/list", listExpense);
+router.get("/list", listExpense);
 
 export default router;
