@@ -105,6 +105,8 @@ router.post("/upload", upload.single("profileImage"), async (req, res) => {
   }
 });
 
+const userUpdate = async (req, res) => {};
+
 // router.get("/user", async (req, res) => {});
 
 // router.post("/upload", upload.single("profileImage", userProfile));
@@ -113,5 +115,7 @@ router.post("/upload", upload.single("profileImage"), async (req, res) => {
 router.post("/login", userLogin);
 
 router.post("/signup", userSignup);
+
+router.post("/userUpdate", userUpdate);
 
 export default router;

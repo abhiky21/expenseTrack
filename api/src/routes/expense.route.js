@@ -4,9 +4,14 @@ import { currentDF, currentDY, totalAmount } from "../utils/utils.js";
 const router = Router({ mergeParams: true });
 
 const listExpense = async (req, res) => {
-  return res.status(200).json({ message: "Working", result: req.user });
+  // return res.status(200).json({ message: "Working", result: req.user });
   try {
-    let { created_from, created_to, id } = trim(req.query || {});
+    let { created_from, created_to } = trim(req.query || {});
+    // const { id } = req.user.id;
+
+    console.log("from: ", created_from, created_to);
+
+    console.log("id: ", req.user);
 
     const fields = [
       "e.id",
@@ -23,9 +28,9 @@ const listExpense = async (req, res) => {
       .join("source as s", "e.payment_id", "s.id")
       .select(fields);
 
-    if (id) {
-      query.where("e.id", id);
-    }
+    // if (id) {
+    //   query.where("e.id", id);
+    // }
 
     // CASE 1: both dates
     if (created_from && created_to) {
