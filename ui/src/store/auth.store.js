@@ -12,3 +12,4 @@ export const useAuthStore = create()(
     setRecentTran: (recenyTran) => set({ recenyTran }),
   })),
 );
+  

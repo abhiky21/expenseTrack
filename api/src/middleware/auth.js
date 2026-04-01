@@ -1,20 +1,13 @@
-import jwt from "jsonwebtoken";
+import { getUser } from "../utils/auth.js";
 
-export function authMiddleWare(req, res, next) {
-  try {
-    const authHeader = req.headers.authorization;
+export async function authUserLogin(req, res, next) {
+  const userUid = req.cookies?.uid;
+  console.log("userUid", userUid);
+  if (!userUid) return res.redirect("http://localhost:3002/serv");
+  const user = getUser(userUid);
 
-    if (!authHeader) {
-      return res.status(401).json({ message: "No token" });
-    }
+  if (!user) return res.redirect("http://localhost:3002/serv");
 
-    const token = authHeader.split(" ")[1];
-
-    const decoded = jwt.verify(token, process.env.SALT_KEY);
-    req.user = decoded;
-
-    next;
-  } catch (error) {
-    return res.status(401).json({ message: "Invalid token" });
-  }
+  req.user = user;
+  next();
 }

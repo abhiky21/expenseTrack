@@ -1,8 +1,10 @@
 import db from "../db.js";
 import { Router } from "express";
+import { v4 as uuidv4 } from "uuid";
 import { createJwtToken, currentDT, encryptPassword } from "../utils/utils.js";
 import { upload } from "../utils/multer.js";
 const router = Router({ mergeParams: true });
+import { setUser } from "../utils/auth.js";
 
 const userLogin = async (req, res) => {
   try {
@@ -22,6 +24,13 @@ const userLogin = async (req, res) => {
     if (udtl.password !== pass) {
       throw new Error("Invalid username or password..");
     }
+
+    const sessioId = uuidv4();
+    setUser(sessioId, udtl);
+    res.cookie("uid", sessioId);
+
+    console.log(sessioId);
+
     const token = createJwtToken({ id: udtl.id, created: currentDT() });
     delete udtl.password;
     return res.json({ token, result: udtl });

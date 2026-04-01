@@ -11,7 +11,7 @@ const listExpense = async (req, res) => {
 
     console.log("from: ", created_from, created_to);
 
-    console.log("id: ", req.user);
+    // console.log("id: ", req.user.id);
 
     const fields = [
       "e.id",

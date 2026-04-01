@@ -37,7 +37,7 @@ export default function Transaction() {
   // ---------------- FETCH ----------------
   const fetchTransactions = async (date) => {
     if (!user?.id) return;
-
+    console.log(date);
     if (cacheRef.current[date]) {
       setData(cacheRef.current[date]);
       return;
@@ -49,6 +49,8 @@ export default function Transaction() {
 
     try {
       const { success, result } = await transactionDetails(date, user.id);
+
+      console.log("success: ", success, result.length);
 
       if (currentRequestId !== requestIdRef.current) return;
 
@@ -114,7 +116,7 @@ export default function Transaction() {
         </div>
         <br />
         {/* DATA */}
-        {data && data.expense?.length > 0 ? (
+        {data && data.length > 0 ? (
           <Card className="mt-4">
             {/* HEADER */}
             <div className="flex justify-between mb-6">
@@ -131,7 +133,7 @@ export default function Transaction() {
             </div>
 
             {/* LIST */}
-            {data.expense.map((item) => (
+            {data.map((item) => (
               <div key={item.id} className="grid grid-cols-[25%_55%_20%] mb-3">
                 <div className="font-semibold text-gray-500">
                   {item.category}
