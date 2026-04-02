@@ -16,33 +16,33 @@ function ModalRoutes() {
 
   return (
     <>
-      <Routes location={background || location}>
-        {/* Auth Routes */}
-        {/* <Route element={<AuthWrapper />}>
+      {/* <Routes location={background || location}> */}
+      {/* Auth Routes */}
+      {/* <Route element={<AuthWrapper />}>
           <Route index element={<Login />} />
           <Route path="/login" element={<Login />} />
         </Route> */}
 
-        {/* App Routes */}
-        <Route>
-          <Route path="/home" element={<Home />} />
-          <Route path="/transactions" element={<Transactions />} />
-          <Route path="/accounts" element={<Accounts />} />
-          <Route path="/options" element={<Options />} />
-          <Route path="/serv" element={<Features />} />
-          <Route path="/profile" element={<Profile />} />
-        </Route>
-
-        {/* Catch All */}
-        <Route path="*" element={<NotFound />} />
+      {/* App Routes */}
+      <Routes>
+        <Route path="/home" element={<Home />} />
+        <Route path="/transactions" element={<Transactions />} />
+        <Route path="/accounts" element={<Accounts />} />
+        <Route path="/options" element={<Options />} />
+        <Route path="/serv" element={<Features />} />
+        <Route path="/profile" element={<Profile />} />
       </Routes>
 
+      {/* Catch All */}
+      {/* <Route path="*" element={<NotFound />} />
+      </Routes> */}
+
       {/* Render the modal route on top of the background when we have one */}
-      {background && (
+      {/* {background && (
         <Routes>
           <Route path="/options" element={<Options />} />
         </Routes>
-      )}
+      )} */}
     </>
   );
 }
