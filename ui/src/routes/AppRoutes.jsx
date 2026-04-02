@@ -18,13 +18,13 @@ function ModalRoutes() {
     <>
       <Routes location={background || location}>
         {/* Auth Routes */}
-        <Route element={<AuthWrapper />}>
+        {/* <Route element={<AuthWrapper />}>
           <Route index element={<Login />} />
           <Route path="/login" element={<Login />} />
-        </Route>
+        </Route> */}
 
         {/* App Routes */}
-        <Route element={<AppWrapper />}>
+        <Route>
           <Route path="/home" element={<Home />} />
           <Route path="/transactions" element={<Transactions />} />
           <Route path="/accounts" element={<Accounts />} />
